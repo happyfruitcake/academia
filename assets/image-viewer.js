@@ -35,8 +35,8 @@
       if(!item.getAttribute('aria-label'))item.setAttribute('aria-label',item.alt||'Увеличить изображение');
     });
   }
-  function show(item){
-    opener=item;
+  function show(item,trigger=item){
+    opener=trigger;
     const clone=item.cloneNode(true);
     clone.removeAttribute('tabindex');
     clone.removeAttribute('class');
@@ -52,6 +52,12 @@
     close.focus();
   }
   document.addEventListener('click',event=>{
+    const trigger=event.target.closest('button[data-image-preview]');
+    if(trigger){
+      const image=document.getElementById(trigger.dataset.imagePreview);
+      if(image instanceof HTMLImageElement)show(image,trigger);
+      return;
+    }
     const item=event.target.closest('.zoomable-image');
     if(item)show(item);
   });
