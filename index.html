@@ -61,11 +61,12 @@ async function renderEntry(){
     if(accountAction==='register')register();else login();
     return;
   }
+  if(query.get('return')==='english-lesson-1-aot'&&profile){location.replace('./english-lesson-1-aot.html');return}
   if(query.get('return')==='english-lesson-1'&&profile){location.replace('./english-lesson-1.html');return}
   if(query.get('return')==='egypt-geography-history'&&profile){location.replace('./egypt-geography-history.html'+(query.get('section')==='test'?'#test':''));return}
   if(query.get('view')==='results'){await results();return}
   if(query.get('catalog')==='1'){catalog();return}
-  const testId=query.get('quiz'),lessonId=query.get('lesson'),unitId=query.get('unit');if(lessonId==='english-lesson-1'||testId==='english-lesson-1-quiz'){location.replace('./english-lesson-1.html'+(testId?'#practice':''));return}if(lessonId==='egypt-geography-history'||testId==='egypt-geography-history-quiz'){location.replace('./egypt-geography-history.html'+(testId?'#test':''));return}if(query.get('archive')==='1'&&profile?.role==='teacher'){archive();return}
+  const testId=query.get('quiz'),lessonId=query.get('lesson'),unitId=query.get('unit');if(testId==='english-lesson-1-aot'){location.replace('./english-lesson-1-aot.html');return}if(lessonId==='english-lesson-1'||testId==='english-lesson-1-quiz'){location.replace('./english-lesson-1.html'+(testId?'#practice':''));return}if(lessonId==='egypt-geography-history'||testId==='egypt-geography-history-quiz'){location.replace('./egypt-geography-history.html'+(testId?'#test':''));return}if(query.get('archive')==='1'&&profile?.role==='teacher'){archive();return}
   if(testId===null&&lessonId===null&&unitId===null){home();return}
   if(testId!==null){
     const test=quizzes.find(q=>q.id===testId);
@@ -80,7 +81,7 @@ async function renderEntry(){
   const content=shell('Ссылка недоступна');
   content.append(el('p','Материал или тест по этой ссылке не найден.'),btn('К материалам',catalog,'secondary'));
 }
-function shell(title){root.replaceChildren();const layout=el('div',null,'layout'),nav=el('nav'),content=el('section');content.id='content';nav.append(btn('Главная',home,'secondary'),btn('Курсы',catalog,'secondary'));if(profile)nav.append(btn('Результаты',results,'secondary'));if(profile?.role==='teacher')nav.append(btn('Архив',archive,'secondary'));layout.append(nav,content);if(lessons.some(l=>l.id==='english-lesson-1'&&l.published)){layout.classList.add('english-enabled');const side=el('aside',null,'english-menu');side.append(el('h2','English'));const link=el('a','Урок 1');link.href='./english-lesson-1.html';side.append(link);layout.append(side)}root.append(layout);content.append(el('h1',title));return content}
+function shell(title){root.replaceChildren();const layout=el('div',null,'layout'),nav=el('nav'),content=el('section');content.id='content';nav.append(btn('Главная',home,'secondary'),btn('Курсы',catalog,'secondary'));if(profile)nav.append(btn('Результаты',results,'secondary'));if(profile?.role==='teacher')nav.append(btn('Архив',archive,'secondary'));layout.append(nav,content);if(lessons.some(l=>l.id==='english-lesson-1'&&l.published)){layout.classList.add('english-enabled');const side=el('aside',null,'english-menu');side.append(el('h2','English'));const link=el('a','Урок 1');link.href='./english-lesson-1.html';side.append(link);const extra=el('a','Attack on Titan');extra.href='./english-lesson-1-aot.html';extra.style.marginTop='7px';side.append(extra);layout.append(side)}root.append(layout);content.append(el('h1',title));return content}
 const osirisUnit={id:'osiris-1',title:'Урок 1. Осирис',reading:[
   {id:'egypt-osiris',title:'Осирис'},
   {id:'isis-wander',title:'Странствования Исиды и похороны Осириса'}
