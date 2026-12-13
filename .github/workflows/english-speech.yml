@@ -1,0 +1,34 @@
+name: Generate English speech
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: english-speech-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Generate Azure Speech MP3 files
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/generate_english_speech.py
+      - name: Commit generated audio
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/english/audio
+          if git diff --cached --quiet; then
+            echo "All audio is already present."
+          else
+            git commit -m "Generate British English vocabulary audio"
+            git push origin HEAD:main
+          fi
