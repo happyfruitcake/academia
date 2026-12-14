@@ -10,5 +10,43 @@
   async function ensure(s){if(!s)return null;return (s.expires_at||0)<=Math.floor(Date.now()/1000)+60?refresh(s):s}
   async function restore(){let s=read();if(!s)return null;try{s=await ensure(s);s.user=await request('/auth/v1/user','GET',undefined,s);save(s);return s}catch(e){if(e.status===401||e.status===403){clear();return null}if(e.status===400&&!read())return null;throw e}}
   async function signout(s){try{if(s)await request('/auth/v1/logout','POST',undefined,s)}finally{clear()}}
-  window.AcademiaAuth={save,read,clear,request,ensure,restore,signout};
+  
+  // Return destinations are restricted to actual pages within this site.
+  const siteRoot=new URL('./',location.href);
+  const knownPages=new Set(['','index.html','english-lesson-1.html','english-lesson-1-aot.html','egypt-geography-history.html','pharaohs.html']);
+  const pendingKey='academia-registration-return-v1';
+  function safeReturn(value){
+    if(!value)return null;
+    try{
+      const u=new URL(value,siteRoot);
+      if(u.origin!==siteRoot.origin||!u.pathname.startsWith(siteRoot.pathname)||!knownPages.has(u.pathname.slice(siteRoot.pathname.length)))return null;
+      for(const k of ['account','return','return_to','section','code','error','error_description','access_token','refresh_token','token_hash','type'])u.searchParams.delete(k);
+      if(/(?:access_token|refresh_token|error_description|token_hash)=/i.test(u.hash))u.hash='';
+      return u;
+    }catch{return null}
+  }
+  function returnTarget(page=location.href){
+    const u=new URL(page,siteRoot),p=u.searchParams;
+    if(p.has('return_to'))return safeReturn(p.get('return_to'));
+    const legacy=p.get('return');
+    if(legacy&&knownPages.has(legacy+'.html'))return safeReturn(legacy+'.html'+(p.get('section')==='test'?'#test':''));
+    return null;
+  }
+  function accountUrl(mode,page=location.href,section=''){
+    const dest=returnTarget(page)||safeReturn(page)||siteRoot;
+    if(section){dest.hash=section}
+    const u=new URL(siteRoot);u.searchParams.set('account',mode);
+    u.searchParams.set('return_to',dest.pathname+dest.search+dest.hash);
+    return u.href;
+  }
+  function rememberReturn(target){
+    const u=safeReturn(target);
+    if(u)try{localStorage.setItem(pendingKey,JSON.stringify({target:u.href,expires:Date.now()+86400000}))}catch{}
+  }
+  function recalledReturn(){
+    try{const item=JSON.parse(localStorage.getItem(pendingKey)||'null');if(item?.expires>Date.now())return safeReturn(item.target)}catch{}
+    return null;
+  }
+  function forgetReturn(){try{localStorage.removeItem(pendingKey)}catch{}}
+  window.AcademiaAuth={save,read,clear,request,ensure,restore,signout,safeReturn,returnTarget,accountUrl,rememberReturn,recalledReturn,forgetReturn};
 })();
