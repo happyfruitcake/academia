@@ -1,19 +1,11 @@
 (() => {
+  if(window.self!==window.top)return;
   const key='academia-welcome';
   const params=new URLSearchParams(location.search);
   if(params.has('account'))return;
   try { if(sessionStorage.getItem(key))return } catch {}
   const seen=()=>{try {sessionStorage.setItem(key,'1')}catch {}};
-  const page=new URL(location.href);
-  const index=new URL('./',page);
-  function action(mode){
-    const target=new URL(index);
-    if(page.pathname===index.pathname||page.pathname.endsWith('/index.html')){
-      target.search=page.search;
-    }
-    target.searchParams.set('account',mode);
-    return target.href;
-  }
+  function action(mode){return AcademiaAuth.accountUrl(mode);}
   const style=document.createElement('style');
   style.textContent=`
     .welcome-account{box-sizing:border-box;width:min(28rem,calc(100% - 2rem));max-height:90vh;padding:1.55rem;border:1px solid #d5dacd;border-radius:1rem;background:#fffdf7;color:#20352f}
