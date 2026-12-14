@@ -20,7 +20,7 @@
     try{
       const u=new URL(value,siteRoot);
       if(u.origin!==siteRoot.origin||!u.pathname.startsWith(siteRoot.pathname)||!knownPages.has(u.pathname.slice(siteRoot.pathname.length)))return null;
-      for(const k of ['account','return','return_to','section','code','error','error_description','access_token','refresh_token','token_hash','type'])u.searchParams.delete(k);
+      for(const k of ['account','return','return_to','section','code','error','error_description','access_token','refresh_token','token_hash','type','confirmed'])u.searchParams.delete(k);
       if(/(?:access_token|refresh_token|error_description|token_hash)=/i.test(u.hash))u.hash='';
       return u;
     }catch{return null}
