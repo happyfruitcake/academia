@@ -13,7 +13,7 @@
   
   // Return destinations are restricted to actual pages within this site.
   const siteRoot=new URL('./',location.href);
-  const knownPages=new Set(['','index.html','english-lesson-1.html','english-lesson-1-aot.html','egypt-geography-history.html','pharaohs.html','russian-parts-of-speech.html']);
+  const knownPages=new Set(['','index.html','english-lesson-1.html','english-lesson-1-aot.html','egypt-geography-history.html','pharaohs.html','russian-parts-of-speech.html','russian-noun.html']);
   const pendingKey='academia-registration-return-v1';
   function safeReturn(value){
     if(!value)return null;
