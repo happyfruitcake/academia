@@ -1,0 +1,113 @@
+/* St. Mark Academia — common identity and section-specific color hierarchy. */
+:root {
+  --brand-accent:#28634d;
+  --section:var(--brand-accent);
+  --section-hover:#1e503d;
+  --section-medium:#c4d5c9;
+  --section-light:#e8ebe4;
+  --section-line:#cad4c9;
+  --section-ink:#24382f;
+}
+.theme-history,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=history"],[href="./?subject=ancient-world"]) {
+  --section:#946848;
+  --section-hover:#7d563b;
+  --section-medium:#d6bca7;
+  --section-light:#f1e8de;
+  --section-line:#ddc8b7;
+  --section-ink:#68482e;
+  --accent:var(--section);
+  --pale:var(--section-light);
+}
+.theme-philology,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=philology"],[href="./?subject=english"],[href="./?subject=russian"],[href="./?subject=linguistics"]) {
+  --section:#77658e;
+  --section-hover:#655379;
+  --section-medium:#c8bbd9;
+  --section-light:#ede8f3;
+  --section-line:#d8cee3;
+  --section-ink:#514268;
+  --accent:var(--section);
+  --pale:var(--section-light);
+}
+/* Site-wide header and utilities keep the original green. */
+.site-material header {--accent:var(--brand-accent);--pale:#e8ebe4}
+.site-material {background:#f4f3ee}
+html.embedded body.site-material {background:#fff}
+.site-material header .account-shortcut {background:var(--brand-accent)!important;color:#fff!important}
+/* Section selection: the strongest color; courses within the same section use a mid-tone. */
+.subject-card.section-choice,
+.subject-nav .nav-section,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=history"],[href="./?subject=philology"]) {
+  background:var(--section);color:#fff;border-color:var(--section);
+  text-decoration:none;font-weight:650;
+}
+.subject-card.section-choice h2,.subject-card.section-choice p,.subject-card.section-choice strong {color:#fff}
+.subject-card.section-choice:hover,.subject-nav .nav-section:hover,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=history"],[href="./?subject=philology"]):hover {background:var(--section-hover);color:#fff;border-color:var(--section-hover)}
+.subject-card.course-choice,
+.subject-nav .nav-course,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=ancient-world"],[href="./?subject=english"],[href="./?subject=russian"],[href="./?subject=linguistics"]) {
+  background:var(--section-medium);color:var(--section-ink);border-color:var(--section-line);font-weight:650;text-decoration:none;
+}
+.subject-card.course-choice h2,.subject-card.course-choice strong,.subject-card.course-choice p{color:var(--section-ink)}
+.subject-card.course-choice:hover,.subject-nav .nav-course:hover,
+.site-material nav[aria-label="Разделы сайта"] a:is([href="./?subject=ancient-world"],[href="./?subject=english"],[href="./?subject=russian"],[href="./?subject=linguistics"]):hover {filter:brightness(.96);border-color:var(--section)}
+.subject-card:focus-visible,.subject-nav button:focus-visible,.site-material nav[aria-label="Разделы сайта"] a:focus-visible {outline:2px solid var(--section);outline-offset:3px}
+.subject-nav .nav-section[aria-current="page"]{background:var(--section);color:#fff;box-shadow:inset 4px 0 0 #fff}
+.subject-nav .nav-course[aria-current="page"],.site-material nav[aria-label="Разделы сайта"] a:is([aria-current="page"],[aria-current="true"]){background:var(--section-medium);color:var(--section-ink);box-shadow:inset 3px 0 0 var(--section)}
+.subject-nav .nav-section,.subject-nav .nav-course {transition:background .15s ease}
+.subject-nav .nav-course {padding-left:22px}
+.site-material nav[aria-label="Разделы сайта"] a[href="./"]{background:#e8ebe4;color:#24382f}
+/* Reading is quiet: light cards, dark neutral text, no full-page color fill. */
+:is(.theme-history,.theme-philology)#content>h1,
+:is(.theme-history,.theme-philology) .subject-section>h2,
+:is(.theme-history,.theme-philology) .unit-panel>h2,
+:is(.theme-history,.theme-philology).result-course>h2,
+:is(.theme-history,.theme-philology).assignment-card>h2,
+.site-material main h1 {color:var(--section-ink)}
+.material-section .tile{background:#fff;border-color:var(--section-line);border-top:3px solid var(--section-medium)}
+.material-section .tile>strong{color:var(--section-ink)}
+.material-section .tile .material-open,
+.material-section .tile button:not(.secondary),
+.material-section .readingnav a:not(.test-link),
+.material-section.unit-panel>a{
+  display:inline-block;background:var(--section-light);color:var(--section-ink);
+  border:1px solid var(--section-line);border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:650;
+}
+.material-section .tile .russian-card-link{display:block;width:100%;text-align:left}
+.material-section .tile .material-open:hover,.material-section .tile button:not(.secondary):hover,
+.material-section .readingnav a:not(.test-link):hover,.material-section.unit-panel>a:hover{background:var(--section-medium);color:var(--section-ink)}
+.material-section .tile .material-open:focus-visible,.test-link:focus-visible,.tests-section a:focus-visible{outline:2px solid var(--section);outline-offset:3px}
+.tests-section .tile{background:var(--section-light);border-color:var(--section-line)}
+.tests-section .tile .material-open,.tests-section .readingnav a,.tests-section .test-link,
+.material-section .tile .test-link,.quiz-list .readingnav>button:first-child {
+  display:inline-block;background:var(--section);color:#fff;border:1px solid var(--section);border-radius:8px;padding:9px 13px;text-decoration:none;font-weight:650;
+}
+.tests-section .tile .russian-card-link {display:block;width:100%;text-align:left}
+.tests-section .tile .material-open:hover,.tests-section .readingnav a:hover,.test-link:hover,.quiz-list .readingnav>button:first-child:hover{background:var(--section-hover);color:#fff}
+.tests-section .readingnav {align-items:center;margin-bottom:12px}
+.tests-section .readingnav strong{font-weight:600}
+:is(.theme-history,.theme-philology) .course-grade{background:var(--section-light)}
+:is(.theme-history,.theme-philology) .score-square{background:var(--section-light);border-color:var(--section-line)}
+:is(.theme-history,.theme-philology) .score-square.filled {background:var(--section);border-color:var(--section)}
+:is(.theme-history,.theme-philology) .result-actions button{background:var(--section-light);color:var(--section-ink)}
+:is(.theme-history,.theme-philology) .result-actions button:hover{background:var(--section-medium)}
+/* Standalone lessons share the same accents; leave correct/wrong states green/red. */
+.site-material :is(.intro-links a,.lesson-tabs a:not([aria-current="page"]),.right a:not(.aot-menu-link)) {background:var(--section-light);border-color:var(--section-line);color:var(--section-ink)}
+.site-material :is(.intro-links a,.lesson-tabs a:not([aria-current="page"]),.right a:not(.aot-menu-link)):hover{background:var(--section-medium)}
+.site-material .lesson-tabs a[aria-current="page"]{background:#fff;border-color:var(--section-line);border-bottom-color:#fff;color:var(--section-ink)}
+.site-material .left a.active:not([href="./"]),.site-material .left a.active-subject:not([href="./"]){font-weight:650}
+.site-material .choice:has(input:checked):not([data-state]),
+.site-material .choices label:has(input:checked):not([data-state]){background:var(--section-light);border-color:var(--section)}
+.site-material .examples b,.site-material .grammar b{color:var(--section-ink)}
+.site-material :is(.case-table th,.declension-table th,.vocab-group th){background:var(--section-light)}
+.site-material .sentence .token{background:var(--section-light);border-color:var(--section-line)}
+.site-material .timeline-vertical li>strong::before{background:var(--section)}
+.site-material.theme-history .note,.site-material.theme-history .change{background:var(--section-light);border-left-color:var(--section)}
+.site-material.theme-history .standalone-nav a{background:var(--section)}
+.site-material.theme-history th{background:var(--section-light)}
+.site-material .ok,.site-material .feedback[data-state="correct"]{color:#28634d}
+.site-material .bad,.site-material .feedback[data-state="incorrect"]{color:#a12727}
+@media(max-width:700px){.subject-nav .nav-course{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.subject-nav .nav-section,.subject-nav .nav-course{transition:none}}
