@@ -67,7 +67,7 @@ async function renderEntry(){
   }
   if(destination){if(profile)AcademiaAuth.forgetReturn();location.replace(destination.href);return}
   if(query.get('view')==='results'){await results();return}
-  if(query.get('subject')==='history'||query.get('subject')==='ancient-world'||query.get('subject')==='english'){subjectPage(query.get('subject'));return}
+  if(['history','ancient-world','philology','english','russian','linguistics'].includes(query.get('subject'))){subjectPage(query.get('subject'));return}
   if(query.get('catalog')==='1'){catalog();return}
   const testId=query.get('quiz'),lessonId=query.get('lesson'),unitId=query.get('unit');if(testId==='english-lesson-1-aot'){location.replace('./english-lesson-1-aot.html');return}if(lessonId==='english-lesson-1'||testId==='english-lesson-1-quiz'){location.replace('./english-lesson-1.html'+(testId?'#practice':''));return}if(lessonId==='egypt-geography-history'||testId==='egypt-geography-history-quiz'){location.replace('./egypt-geography-history.html'+(testId?'#test':''));return}if(query.get('archive')==='1'&&profile?.role==='teacher'){archive();return}
   if(testId===null&&lessonId===null&&unitId===null){home();return}
@@ -89,17 +89,19 @@ function currentSubject(){
  if(section)return section;
  if(query.get('unit'))return 'ancient-world';
  const lessonId=query.get('lesson')||quizzes.find(q=>q.id===query.get('quiz'))?.lesson_id;
- if(lessonId){const l=lessons.find(x=>x.id===lessonId),m=modules.find(x=>x.id===l?.module_id),c=courses.find(x=>x.id===m?.course_id);return c?.subject_id==='english'?'english':'ancient-world'}
+ if(lessonId){const l=lessons.find(x=>x.id===lessonId),m=modules.find(x=>x.id===l?.module_id),c=courses.find(x=>x.id===m?.course_id);return ({'english-beginner':'english',russian:'russian',linguistics:'linguistics'})[c?.id]||(c?.subject_id==='philology'?'philology':'ancient-world')}
  return '';
 }
 function shell(title){root.replaceChildren();const layout=el('div',null,'layout'),nav=el('nav',null,'subject-nav'),content=el('section');content.id='content';nav.setAttribute('aria-label','Разделы сайта');const active=currentSubject();
- const homeButton=btn('Главная',home,'secondary'),historyButton=btn('История',()=>subjectPage('history'),'secondary'),englishButton=btn('English',()=>subjectPage('english'),'secondary');
+ const homeButton=btn('Главная',home,'secondary'),historyButton=btn('История',()=>subjectPage('history'),'secondary'),philologyButton=btn('Филология',()=>subjectPage('philology'),'secondary');
  if(!active&&!new URLSearchParams(location.search).has('view')&&!new URLSearchParams(location.search).has('archive'))homeButton.setAttribute('aria-current','page');
  if(active==='history'||active==='ancient-world')historyButton.setAttribute('aria-current','page');
- if(active==='english')englishButton.setAttribute('aria-current','page');
+ const philologyActive=['philology','english','russian','linguistics'].includes(active);
+ if(philologyActive)philologyButton.setAttribute('aria-current','page');
  nav.append(homeButton,historyButton);
  if(active==='history'||active==='ancient-world'){const ancient=btn('Древний мир',()=>subjectPage('ancient-world'),'secondary subnav');if(active==='ancient-world')ancient.setAttribute('aria-current','page');nav.append(ancient)}
- nav.append(englishButton);
+ nav.append(philologyButton);
+ if(philologyActive){for(const [id,label] of [['english','English'],['russian','Русский язык'],['linguistics','Лингвистика']]){const child=btn(label,()=>subjectPage(id),'secondary subnav');if(active===id)child.setAttribute('aria-current','page');nav.append(child)}}
  if(profile){const tools=el('div',null,'utilities');tools.append(btn('Результаты',results,'secondary'));if(profile.role==='teacher')tools.append(btn('Архив',archive,'secondary'));nav.append(tools)}
  layout.append(nav,content);root.append(layout);content.append(el('h1',title));return content}
 const osirisUnit={id:'osiris-1',title:'Урок 1. Осирис',reading:[
@@ -146,12 +148,18 @@ function subjectCard(title,description,id){
  const a=el('a',null,'tile subject-card');a.href=entryUrl('subject',id).href;a.append(el('h2',title),el('p',description),el('strong','Открыть →'));a.onclick=event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();subjectPage(id);window.scrollTo(0,0)};return a;
 }
 function home(){
- setEntry();const content=shell(profile?'Добро пожаловать, '+profile.display_name+'!':'St. Mark Academia');const p=panel();p.append(el('h2','Предметы'));const g=el('div',null,'cards');g.append(subjectCard('История','Древний мир: история, культура и мифология.', 'history'),subjectCard('English','Английский язык: словарь, грамматика и упражнения.','english'));p.append(g);content.append(p);
+ setEntry();const content=shell(profile?'Добро пожаловать, '+profile.display_name+'!':'St. Mark Academia');const p=panel();p.append(el('h2','Предметы'));const g=el('div',null,'cards');g.append(subjectCard('История','Древний мир: история, культура и мифология.', 'history'),subjectCard('Филология','Языки и лингвистика.','philology'));p.append(g);content.append(p);
  if(profile){const cards=el('div',null,'cards');for(const [label,value] of [['Материалы',lessons.filter(l=>l.published).length],['Пройдено',progress.length],['Попытки тестов',attempts.length]]){const tile=el('div',null,'tile');tile.append(el('div',label,'muted'),el('h2',String(value)));cards.append(tile)}content.append(cards)}
 }
 function subjectPage(section){
- setEntry('subject',section);const c=shell(section==='english'?'English':section==='ancient-world'?'Древний мир':'История');window.scrollTo(0,0);
+ setEntry('subject',section);const c=shell(({history:'История','ancient-world':'Древний мир',philology:'Филология',english:'English',russian:'Русский язык',linguistics:'Лингвистика'})[section]||'История');window.scrollTo(0,0);
  if(section==='history'){const p=panel();p.append(el('h2','Курсы'),subjectCard('Древний мир','Уроки, материалы и тесты по истории древнего мира.','ancient-world'));c.append(p);return}
+ if(section==='philology'){const p=panel(),g=el('div',null,'cards');p.append(el('h2','Курсы'));g.append(subjectCard('English','Английский язык: словарь, грамматика и упражнения.','english'),subjectCard('Русский язык','Грамматика, орфография, пунктуация и развитие речи.','russian'),subjectCard('Лингвистика','Устройство языков и их разнообразие.','linguistics'));p.append(g);c.append(p);return}
+ if(section==='russian'||section==='linguistics'){
+  const courseModules=modules.filter(m=>m.course_id===section),moduleIds=new Set(courseModules.map(m=>m.id)),materials=lessons.filter(l=>moduleIds.has(l.module_id)&&l.published);
+  const p=panel();p.classList.add('subject-section');p.append(el('h2','Материалы'));if(materials.length)catalogInto(p,co=>co.id===section,true);else p.append(el('p','Пока нет опубликованных материалов.','muted'));c.append(p);
+  const tests=panel();tests.classList.add('subject-section');tests.append(el('h2','Тесты'));for(const l of materials){const available=availableTests(l);if(!available.length)continue;const group=el('div',null,'readingnav');group.append(el('strong',l.title+' — '));for(const q of available)group.append(entryLink('quiz',q.id,q.title));tests.append(group)}if(tests.children.length===1)tests.append(el('p','Пока нет опубликованных тестов.','muted'));c.append(tests);return;
+ }
  if(section==='english'){
   const l=lessons.find(x=>x.id==='english-lesson-1'&&x.published);
   if(!l){c.append(el('p','Пока нет опубликованных уроков.','muted'));return}
