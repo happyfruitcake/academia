@@ -3,6 +3,7 @@
   const key='academia-welcome';
   const params=new URLSearchParams(location.search);
   if(params.has('account'))return;
+  if(window.AcademiaAuth?.read())return;
   try { if(sessionStorage.getItem(key))return } catch {}
   const seen=()=>{try {sessionStorage.setItem(key,'1')}catch {}};
   function action(mode){return AcademiaAuth.accountUrl(mode);}
