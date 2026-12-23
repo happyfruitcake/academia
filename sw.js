@@ -1,10 +1,10 @@
 /* Academia PWA: public materials only. Never intercept external APIs or writes. */
-const VERSION = '2026-12-23-pwa1';
+const VERSION = '2026-12-23-pwa2';
 const PRECACHE = 'academia-static-' + VERSION;
 const RUNTIME = 'academia-runtime-' + VERSION;
 const ROOT = new URL('./', self.location.href);
 const absolute = path => new URL(path, ROOT).href;
-const LESSONS = ["balkans-overview.html","egypt-geography-history.html","english-lesson-1-aot.html","english-lesson-1.html","pharaohs.html","russian-noun.html","russian-parts-of-speech.html"];
+const LESSONS = ["balkans-overview.html","egypt-geography-history.html","english-lesson-1.html","pharaohs.html","russian-noun.html","russian-parts-of-speech.html"];
 const STATIC = [
   'offline.html','manifest.webmanifest','assets/pwa.js',
   'assets/favicon.svg','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png',
