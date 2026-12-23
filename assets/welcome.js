@@ -1,5 +1,5 @@
 (() => {
-  if(window.self!==window.top)return;
+  if(window.self!==window.top||navigator.onLine===false)return;
   const key='academia-welcome';
   const params=new URLSearchParams(location.search);
   if(params.has('account'))return;
