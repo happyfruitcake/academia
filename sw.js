@@ -1,5 +1,5 @@
 /* Academia PWA: public materials only. Never intercept external APIs or writes. */
-const VERSION = '2026-12-26-pwa3';
+const VERSION = '2026-12-26-pwa4';
 const PRECACHE = 'academia-static-' + VERSION;
 const RUNTIME = 'academia-runtime-' + VERSION;
 const ROOT = new URL('./', self.location.href);
@@ -10,7 +10,7 @@ const STATIC = [
   'assets/favicon.svg','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png',
   'assets/image-viewer.js','assets/material-shell.css','assets/section-theme.css?v=2',
   'assets/session.js?v=5','assets/session.js?v=6','assets/session.js?v=7','assets/welcome.js?v=3',
-  'assets/english/speech.js?v=1','assets/english/lesson2.js?v=1','assets/english/home-atlas.webp', ...LESSONS
+  'assets/english/speech.js?v=1','assets/english/lesson2.js?v=2','assets/english/home-atlas.webp', ...LESSONS
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(PRECACHE).then(cache => cache.addAll(STATIC.map(path => new Request(absolute(path), {cache:'reload'})))).then(() => self.skipWaiting()));
