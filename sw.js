@@ -1,16 +1,16 @@
 /* Academia PWA: public materials only. Never intercept external APIs or writes. */
-const VERSION = '2026-12-23-pwa2';
+const VERSION = '2026-12-26-pwa3';
 const PRECACHE = 'academia-static-' + VERSION;
 const RUNTIME = 'academia-runtime-' + VERSION;
 const ROOT = new URL('./', self.location.href);
 const absolute = path => new URL(path, ROOT).href;
-const LESSONS = ["balkans-overview.html","egypt-geography-history.html","english-lesson-1.html","pharaohs.html","russian-noun.html","russian-parts-of-speech.html"];
+const LESSONS = ["balkans-overview.html","egypt-geography-history.html","english-lesson-1.html","english-lesson-2.html","pharaohs.html","russian-noun.html","russian-parts-of-speech.html"];
 const STATIC = [
   'offline.html','manifest.webmanifest','assets/pwa.js',
   'assets/favicon.svg','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png',
   'assets/image-viewer.js','assets/material-shell.css','assets/section-theme.css?v=2',
-  'assets/session.js?v=5','assets/session.js?v=6','assets/welcome.js?v=3',
-  'assets/english/speech.js?v=1', ...LESSONS
+  'assets/session.js?v=5','assets/session.js?v=6','assets/session.js?v=7','assets/welcome.js?v=3',
+  'assets/english/speech.js?v=1','assets/english/lesson2.js?v=1','assets/english/home-atlas.webp', ...LESSONS
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(PRECACHE).then(cache => cache.addAll(STATIC.map(path => new Request(absolute(path), {cache:'reload'})))).then(() => self.skipWaiting()));
