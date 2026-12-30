@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как звёзды создают химические элементы</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#0b1528;--panel:#14243b;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(28px,5vw,45px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#56382b 0%,#212338 48%,#0e192c 90%);min-height:320px}
+.stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px 4px}.label{font-size:12px;font-weight:650;letter-spacing:.07em;color:#d9bd95;text-transform:uppercase}#stageName{font-weight:650;color:var(--gold);text-align:right}
+#equation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:103px;padding:12px 8px 0}
+.element{position:relative;display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;min-width:76px;width:clamp(72px,12vw,98px);height:90px;padding:6px;border:1px solid var(--element-color);border-radius:9px;background:color-mix(in srgb,var(--element-color) 20%,#112038);color:#fff;box-shadow:0 0 22px color-mix(in srgb,var(--element-color) 18%,transparent);transition:opacity .25s,transform .25s}
+.element .nums{display:flex;justify-content:space-between;width:100%;font-size:11px;color:#e3eaf5;font-variant-numeric:tabular-nums}.element .symbol{font-size:clamp(24px,5vw,34px);line-height:1;font-weight:750;color:var(--element-color)}.element .name{font-size:10px;font-weight:550;white-space:nowrap;line-height:1.2}.math{font-size:clamp(17px,3vw,26px);color:var(--gold);font-weight:600;white-space:nowrap}.coefficient{font-size:clamp(17px,3vw,25px);font-weight:650;color:#fff}.eq-group{display:flex;align-items:center;gap:5px}.product{transition:opacity .25s,transform .25s}
+canvas{display:block;width:100%;height:clamp(220px,32vw,315px)}.legend{display:flex;align-items:center;justify-content:center;gap:18px;padding:5px 10px 12px;color:#e7d8cb;font-size:12px}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.p{background:#ffb28e}.n{background:#9eb9f2}
+#caption{min-height:3em;margin:14px 0 10px;color:#dce7fa;font-size:clamp(15px,2.4vw,17px)}
+#timeline{width:100%;accent-color:var(--gold);margin:8px 0}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.step{border:1px solid #344964;border-radius:10px;padding:10px 8px;min-height:56px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;text-align:left;line-height:1.25}.step[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#25344a}.step:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.step span{display:block;font-size:11px;color:inherit;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--cyan)}
+@media(max-width:600px){main{padding:18px 12px}.stage{border-radius:17px}.stage-head{padding:12px 12px 3px}.label{font-size:10px}.element{height:74px;width:66px;min-width:62px;padding:4px}.element .nums,.element .name{font-size:9px}.element .symbol{font-size:25px}#equation{gap:4px;min-height:85px}.eq-group{gap:3px}.legend{gap:10px}.steps{grid-template-columns:repeat(2,1fr)}.btn{flex-grow:1}#clock{flex-basis:100%;text-align:right}#caption{min-height:5.5em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Как звёзды создают химические элементы</h1><p>Термоядерный синтез: от водорода к гелию и более тяжёлым элементам.</p></header>
+<section class="stage">
+<div class="stage-head"><span class="label" id="starPhase">Водородное горение</span><span id="stageName" aria-live="polite">Водород → гелий</span></div>
+<div id="equation" aria-label="Химические элементы и реакция"></div>
+<canvas id="scene" role="img" aria-label="Анимация сближения атомных ядер, образования более тяжёлых ядер и выделения энергии."></canvas>
+<div class="legend"><span><i class="p"></i>Протон</span><span><i class="n"></i>Нейтрон</span><span>Число в левом углу карточки — атомный номер</span></div>
+</section>
+<div id="caption" aria-live="polite"></div>
+<input id="timeline" type="range" min="0" max="36" step=".01" value="0" aria-label="Время анимации">
+<div class="controls"><button type="button" class="btn primary" id="play">Пауза</button><button type="button" class="btn" id="restart">Сначала</button><span id="clock">0:00 / 0:36</span></div>
+<nav class="steps" aria-label="Этапы нуклеосинтеза">
+<button class="step" data-t="4.3" data-i="0" aria-current="step"><span>H → He</span>Гелий</button>
+<button class="step" data-t="10.3" data-i="1"><span>He → C</span>Углерод</button>
+<button class="step" data-t="16.3" data-i="2"><span>C + He → O</span>Кислород</button>
+<button class="step" data-t="22.3" data-i="3"><span>C + C → Ne</span>Неон</button>
+<button class="step" data-t="28.3" data-i="4"><span>O + O → Si</span>Кремний</button>
+<button class="step" data-t="34.3" data-i="5"><span>Si → Fe, Ni</span>Железная группа</button>
+</nav>
+<p class="note"><strong>Как читать модель.</strong> Сливаются ядра, а не целые нейтральные атомы: в горячих звёздах электроны в основном отделены. Карточка показывает атомный номер и массовое число изображённого изотопа (A), а не среднюю атомную массу. Водородное и гелиевое горение показаны в сумме нескольких стадий. При углеродном и кислородном горении показаны отдельные возможные реакции; кремниевое горение представлено как сеть реакций, а не одно сбалансированное уравнение. До железной группы доходят массивные звёзды; происхождение более тяжёлых элементов связано в том числе с захватом нейтронов. Источники: <a href="https://openstax.org/books/astronomy-2e/pages/23-2-evolution-of-massive-stars-an-explosive-finish" target="_blank" rel="noopener">OpenStax Astronomy</a> · <a href="https://www.cass.ucsd.edu/archive/public/tutorial/Nukes.html" target="_blank" rel="noopener">UC San Diego: ядерные реакции</a>.</p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),timeline=document.getElementById("timeline"),play=document.getElementById("play"),restart=document.getElementById("restart"),clock=document.getElementById("clock"),stageName=document.getElementById("stageName"),starPhase=document.getElementById("starPhase"),caption=document.getElementById("caption"),eq=document.getElementById("equation");
+const TOTAL=36,L=6,P="#ffb28e",N="#9eb9f2",G="#ffe0a2";
+const E={H:{z:1,a:1,s:"H",n:"Водород",c:"#a5dcf4"},He:{z:2,a:4,s:"He",n:"Гелий",c:"#eac58c"},C:{z:6,a:12,s:"C",n:"Углерод",c:"#c4d2ec"},O:{z:8,a:16,s:"O",n:"Кислород",c:"#f4a196"},Ne:{z:10,a:20,s:"Ne",n:"Неон",c:"#d8adeb"},Mg:{z:12,a:24,s:"Mg",n:"Магний",c:"#95cfac"},Si:{z:14,a:28,s:"Si",n:"Кремний",c:"#a7c5e1"},S:{z:16,a:32,s:"S",n:"Сера",c:"#f0d788"},Fe:{z:26,a:56,s:"Fe",n:"Железо",c:"#eab58b"},Ni:{z:28,a:56,s:"Ni",n:"Никель",c:"#b7d3c4"}};
+const stages=[
+{label:"Водород → гелий",phase:"Водородное горение",inputs:[["H",4]],outputs:[["He",1]],text:"Четыре протона через ряд реакций образуют ядро гелия-4: два протона и два нейтрона. Выделяются энергия, два позитрона и два нейтрино.",short:"4 ядра водорода → 1 ядро гелия"},
+{label:"Гелий → углерод",phase:"Гелиевое горение",inputs:[["He",3]],outputs:[["C",1]],text:"При значительно более высокой температуре три ядра гелия-4 в последовательности реакций образуют углерод-12. Это тройной альфа-процесс.",short:"3 ядра гелия → 1 ядро углерода"},
+{label:"Углерод + гелий → кислород",phase:"Гелиевое горение",inputs:[["C",1],["He",1]],outputs:[["O",1]],text:"Ядро углерода-12 захватывает ядро гелия-4 и образует кислород-16. При этом испускается гамма-квант.",short:"Углерод + гелий → кислород"},
+{label:"Углерод → неон",phase:"Горение углерода в массивной звезде",inputs:[["C",2]],outputs:[["Ne",1],["He",1]],text:"В массивной звезде ядра углерода могут дать неон-20 и гелий-4. При других реакциях этой стадии образуются также натрий и магний.",short:"Один из возможных каналов углеродного горения"},
+{label:"Кислород → кремний",phase:"Горение кислорода в массивной звезде",inputs:[["O",2]],outputs:[["Si",1],["He",1]],text:"При ещё большей температуре два ядра кислорода-16 могут образовать кремний-28 и гелий-4. Другие каналы дают, например, серу и фосфор.",short:"Один из возможных каналов кислородного горения"},
+{label:"Элементы железной группы",phase:"Кремниевое горение",inputs:[["Si",1],["S",1]],outputs:[["Ni",1],["Fe",1]],network:true,text:"Кремний и другие ядра участвуют во множестве реакций. Образуются элементы железной группы, в том числе никель и железо. Это не синтез двух показанных ядер в два других.",short:"Сеть ядерных реакций, а не отдельное уравнение"}];
+let w=0,h=0,time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=0,shown=-1;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},between=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,fract=v=>v-Math.floor(v),hash=i=>fract(Math.sin(i*78.233+9.171)*43758.5453);
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(time)}
+new ResizeObserver(resize).observe(scene);
+function rgba(hex,a){return "rgba("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(",")+","+clamp(a)+")"}
+function glow(x,y,r,c,a){if(a<=.001||r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function text(str,x,y,o={}){if(!str)return;ctx.save();ctx.globalAlpha=clamp(o.a??1);ctx.font=(o.bold?"650 ":"500 ")+(o.size||14)+"px system-ui, sans-serif";ctx.textAlign=o.align||"center";ctx.textBaseline="middle";ctx.fillStyle=o.color||"#edf4ff";ctx.fillText(str,x,y);ctx.restore()}
+function ball(x,y,r,c,a){if(a<=.001||r<.2)return;ctx.save();ctx.globalAlpha=clamp(a);const g=ctx.createRadialGradient(x-r*.32,y-r*.35,r*.08,x,y,r);g.addColorStop(0,"#ffffff");g.addColorStop(.26,c);g.addColorStop(1,rgba(c,.56));ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=rgba(c,.92);ctx.lineWidth=.6;ctx.stroke();ctx.restore()}
+function tile(k,count,output){const e=E[k];return '<div class="eq-group'+(output?' product':'')+'">'+(count>1?'<span class="coefficient">'+count+'×</span>':'')+'<div class="element" style="--element-color:'+e.c+'" aria-label="'+e.n+', атомный номер '+e.z+', массовое число '+e.a+'"><div class="nums"><span>'+e.z+'</span><span>A='+e.a+'</span></div><div class="symbol">'+e.s+'</div><div class="name">'+e.n+'</div></div></div>'}
+function equation(s){const join=(arr,output)=>arr.map(([k,n])=>tile(k,n,output)).join('<span class="math">'+(s.network?',':'+')+'</span>');eq.innerHTML=join(s.inputs,false)+'<span class="math">→</span>'+join(s.outputs,true);eq.setAttribute("aria-label",s.short)}
+function stageFor(t){return Math.min(5,Math.floor(t/L))}
+function updateLabels(){const st=stageFor(time);if(st!==shown){shown=st;const s=stages[st];stageName.textContent=s.label;starPhase.textContent=s.phase;caption.textContent=s.text;equation(s);document.querySelectorAll(".step").forEach(b=>{if(+b.dataset.i===st)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}const local=time-st*L,reveal=between(local,2.0,4.1);eq.querySelectorAll(".product").forEach(el=>{el.style.opacity=String(.40+.60*reveal);el.style.transform="scale("+(.94+.06*reveal)+")"});timeline.value=time.toFixed(2);clock.textContent="0:"+String(Math.floor(time)).padStart(2,"0")+" / 0:36";play.textContent=playing?"Пауза":time>=TOTAL?"Повторить":"Продолжить"}
+function backdrop(t){ctx.clearRect(0,0,w,h);for(let i=0;i<70;i++){let x=hash(i+1)*w,y=hash(i+401)*h;let flicker=.45+.45*Math.sin(t*5+i);glow(x,y,5+hash(i+91)*10,"#ffc87b",flicker*.1)}}
+function expand(list){return list.flatMap(([k,c])=>Array(c).fill(k))}
+function nucleus(k,x,y,r,alpha,local,labels){const el=E[k],A=el.a,z=el.z;glow(x,y,r*1.65,el.c,alpha*.15);const br=Math.max(2.1,Math.min(11,r/Math.sqrt(A)*.92));for(let i=0;i<A;i++){const f=(i+.5)/A,ang=i*2.39996323+Math.sin(local*2)*.08,rr=A===1?0:Math.sqrt(f)*Math.max(0,r-br),pCount=Math.floor((i+1)*z/A)>Math.floor(i*z/A),color=pCount?P:N;ball(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr,br,color,alpha)}if(labels){text(el.a+el.s,x,y+r+15,{a:alpha,color:el.c,bold:true,size:w<500?13:16});}}
+function draw(t){if(!w||!h)return;backdrop(t);const st=stageFor(t),s=stages[st],u=t-st*L,sm=w<520,cx=w*.5,cy=h*.50,unit=Math.min(w,h),r0=unit*.125;
+ const inputs=expand(s.inputs),outputs=expand(s.outputs),merge=between(u,1.3,3.55),appear=between(u,3.05,4.3),old=1-between(u,2.65,3.55);
+ const inputPos=inputs.length===4?[[-.30,-.20],[.30,-.20],[-.30,.20],[.30,.20]]:inputs.length===3?[[-.30,.08],[0,-.24],[.30,.08]]:[[-.30,0],[.30,0]];
+ const outputPos=outputs.length===2?[[-.23,0],[.23,0]]:[[0,0]];
+ // Incoming nuclei move inward. In the network stage, examples gradually recede into a reaction region.
+ for(let i=0;i<inputs.length;i++){const k=inputs[i],pos=inputPos[i],r=E[k].a===1?12:Math.min(unit*.17,r0*Math.pow(E[k].a/4,.17));const x=lerp(cx+pos[0]*w,cx,merge),y=lerp(cy+pos[1]*h,cy,merge);nucleus(k,x,y,r,old,u,true)}
+ // Flash denotes energy released or redistributed in a network; not a quantitative explosion.
+ const flash=Math.sin(Math.PI*between(u,2.5,4.1));if(flash>.001){glow(cx,cy,unit*.38,G,flash*.65);for(let i=0;i<12;i++){const ang=i*Math.PI/6,rr=unit*(.06+.20*between(u,2.5,4.3)),x=cx+Math.cos(ang)*rr,y=cy+Math.sin(ang)*rr;ctx.save();ctx.strokeStyle=rgba(G,flash*.80);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*15,y+Math.sin(ang)*15);ctx.stroke();ctx.restore()}}
+ for(let i=0;i<outputs.length;i++){const k=outputs[i],pos=outputPos[i],r=Math.min(unit*.24,r0*Math.pow(E[k].a/4,.24));const x=lerp(cx,cx+pos[0]*w,appear),y=cy;nucleus(k,x,y,r,appear,u,true)}
+ if(st===0&&appear>0){const a=appear*.9;const shift=unit*.30;for(let i=0;i<2;i++){let x=cx+(i?1:-1)*shift,y=cy-unit*.28;ball(x,y,6,"#f1bc8e",a);text("e⁺",x,y-14,{a,color:"#f5cda9",size:12});let nx=cx+(i?1:-1)*shift*.82,ny=cy+unit*.29;ctx.beginPath();ctx.arc(nx,ny,3,0,Math.PI*2);ctx.fillStyle=rgba("#aee7ef",a);ctx.fill();text("ν",nx,ny+12,{a,color:"#aee7ef",size:12})}}
+ if(st===5)text("Множество промежуточных реакций",cx,h*.89,{a:.90,color:"#e9d8bd",size:sm?12:15,bold:true});
+ else if(appear>.05)text(st===0?"Выделение энергии, e⁺ и ν":st===3||st===4?"Одна из возможных реакций":"Выделение энергии (γ)",cx,h*.91,{a:appear,color:"#f4d8ac",size:sm?12:15,bold:true});
+}
+function frame(ts){const dt=Math.min(.075,(ts-(last||ts))/1000);last=ts;if(playing){time=Math.min(TOTAL,time+dt);if(time===TOTAL)playing=false}draw(time);updateLabels();requestAnimationFrame(frame)}
+play.addEventListener("click",()=>{if(time>=TOTAL)time=0;playing=!playing;updateLabels()});restart.addEventListener("click",()=>{time=0;playing=true;updateLabels();draw(time)});timeline.addEventListener("input",()=>{time=Number(timeline.value);playing=false;updateLabels();draw(time)});document.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{time=Number(b.dataset.t);playing=false;updateLabels();draw(time)}));resize();updateLabels();requestAnimationFrame(frame)
+})();
+</script>
+</body></html>

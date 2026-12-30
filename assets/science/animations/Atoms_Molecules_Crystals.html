@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как атомы образуют молекулы и кристаллы</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#0b1528;--panel:#14243b;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(28px,5vw,45px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.scale{flex:1;min-width:160px;display:grid;grid-template-columns:1fr;gap:1px;padding:0 8px}#timeline{width:100%;accent-color:var(--gold);margin:7px 0}.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.matrix{display:grid;grid-template-columns:104px repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}.axis{text-align:center;font-size:15px;font-weight:650;color:var(--gold);align-self:center;line-height:1.3}.row-title{text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:7px;color:var(--cyan);font-weight:650;font-size:14px;writing-mode:horizontal-tb;border-right:1px solid var(--line)}
+.panel{background:linear-gradient(150deg,#192c49,#101e34);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:13px 15px 15px;display:flex;flex-direction:column;min-width:0}.panel h2{font-size:21px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}.sub{color:var(--muted);font-size:13px;line-height:1.2}.panel svg{width:100%;height:auto;display:block;margin:0 auto;overflow:visible}.explanation{color:#dce7fa;font-size:13px;line-height:1.5;margin:2px 0 0}.mobile-row{display:none}.formula{font-size:15px;color:var(--gold);font-weight:600;white-space:nowrap}.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.panels-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 0}.definition{padding:12px 15px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.definition strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.note{font-size:13px;color:var(--muted);margin-top:13px}
+@media(max-width:740px){main{padding:18px 12px}.matrix{grid-template-columns:1fr 1fr;gap:8px}.axis{font-size:13px}.axis.blank,.row-title{display:none}.panel{padding:10px}.panel h2{font-size:17px}.sub{font-size:11px}.formula{font-size:13px}.panel-head{flex-wrap:wrap;gap:0}.mobile-row{font-size:11px;color:var(--cyan);font-weight:650;margin-bottom:6px;display:block}.explanation{font-size:12px}.panel svg{min-height:106px}.panels-note{gap:7px}.definition{padding:10px 6px;font-size:13px}.controls{gap:7px}.scale{flex-basis:100%;order:1;padding:0}.btn{flex-grow:1}}
+@media(max-width:360px){.panel{padding:8px}.explanation{font-size:11px}.panel h2{font-size:15px}.note{font-size:12px}}
+@media(max-width:520px){.matrix{grid-template-columns:1fr}.axis{display:none}.panel{padding:13px 15px}.panel h2{font-size:20px}.panel svg{max-width:380px}.explanation{font-size:13px}.panels-note{grid-template-columns:1fr}}
+.panel-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:13px}.panel-controls .btn{flex:1;min-width:88px}.panel-controls .btn.primary{flex:1}.panel-controls button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#15243b}@media(max-width:520px){.panel-controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Как атомы соединяются друг с другом</h1><p>Молекулы и кристаллы из одинаковых или разных химических элементов.</p></header>
+<div class="matrix">
+<div class="axis blank"></div><div class="axis">Атомы одного элемента</div><div class="axis">Атомы разных элементов</div>
+<div class="row-title">Молекулы</div>
+<section class="panel"><div class="mobile-row">Молекула · одинаковые атомы</div><div class="panel-head"><h2>Кислород</h2><span class="formula">O₂</span></div><div class="sub">Два атома одного элемента</div>
+<svg id="oxygen" viewBox="0 0 360 205" role="img" aria-label="Два атома кислорода сближаются и образуют молекулу O₂"></svg>
+<p class="explanation">Два атома кислорода соединяются двойной ковалентной связью, образуя одну молекулу O₂.</p><div class="panel-controls"><button type="button" class="btn primary" data-play="oxygen">Пуск</button><button type="button" class="btn" data-restart="oxygen">Повторить</button></div></section>
+<section class="panel"><div class="mobile-row">Молекула · разные атомы</div><div class="panel-head"><h2>Вода</h2><span class="formula">H₂O</span></div><div class="sub">Атомы водорода и кислорода</div>
+<svg id="water" viewBox="0 0 360 205" role="img" aria-label="Два атома водорода и один кислорода образуют угловую молекулу воды"></svg>
+<p class="explanation">Один атом кислорода соединяется с двумя атомами водорода. Возникает молекула воды.</p><div class="panel-controls"><button type="button" class="btn primary" data-play="water">Пуск</button><button type="button" class="btn" data-restart="water">Повторить</button></div></section>
+<div class="row-title">Кристаллы</div>
+<section class="panel"><div class="mobile-row">Кристалл · один элемент</div><div class="panel-head"><h2>Графит</h2><span class="formula">C</span></div><div class="sub">Повторяющаяся сеть атомов углерода</div>
+<svg id="graphite" viewBox="0 0 360 205" role="img" aria-label="Атомы углерода образуют шестигранную ковалентную сеть, фрагмент слоя графита"></svg>
+<p class="explanation">Атомы углерода образуют связанную шестиугольную сеть. Кристалл графита состоит из множества таких слоёв.</p><div class="panel-controls"><button type="button" class="btn primary" data-play="graphite">Пуск</button><button type="button" class="btn" data-restart="graphite">Повторить</button></div></section>
+<section class="panel"><div class="mobile-row">Кристалл · разные элементы</div><div class="panel-head"><h2>Поваренная соль</h2><span class="formula">NaCl</span></div><div class="sub">Чередующиеся ионы Na⁺ и Cl⁻</div>
+<svg id="salt" viewBox="0 0 360 205" role="img" aria-label="Ионы натрия и хлора образуют регулярную кристаллическую решётку"></svg>
+<p class="explanation">Противоположно заряженные ионы притягиваются и образуют объёмную решётку; здесь показано её плоское сечение.</p><div class="panel-controls"><button type="button" class="btn primary" data-play="salt">Пуск</button><button type="button" class="btn" data-restart="salt">Повторить</button></div></section>
+</div>
+<div class="panels-note">
+<div class="definition"><strong>Молекула</strong>Отдельная группа связанных атомов. Ковалентная связь возникает благодаря общим электронным парам.</div>
+<div class="definition"><strong>Кристалл</strong>Упорядоченная структура, повторяющаяся в пространстве. Её узлами могут быть атомы, ионы или молекулы.</div>
+</div>
+<p class="note">Например, молекулы H₂O могут сами образовать молекулярный кристалл — лёд. В NaCl натрий и хлор представлены ионами: натрий отдаёт электрон, а хлор принимает его. Анимация условно показывает сборку структур, но не моделирует реальные химические реакции, скорости и масштабы.</p>
+</main>
+<script>
+(()=>{"use strict";
+const oxygen=document.getElementById("oxygen"),water=document.getElementById("water"),graphite=document.getElementById("graphite"),salt=document.getElementById("salt");
+const C={O:"#ef8f87",H:"#e4f3fc",C:"#9abac9",Na:"#91c9ef",Cl:"#a5db97"};
+const clamp=(v)=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},lerp=(a,b,t)=>a+(b-a)*t,fract=v=>v-Math.floor(v),hash=i=>fract(Math.sin(i*78.233+9.171)*43758.5453);
+let last=0;
+function pos(x,y,sx,sy,t){return{x:lerp(sx,x,t),y:lerp(sy,y,t)}}
+function atom(x,y,r,label,color,a=1,charge=false){return '<g opacity="'+clamp(a)+'"><circle cx="'+x+'" cy="'+y+'" r="'+(r+4)+'" fill="'+color+'" opacity=".10"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="#daebf9" stroke-opacity=".48" stroke-width="1"/><circle cx="'+(x-r*.28)+'" cy="'+(y-r*.32)+'" r="'+(r*.21)+'" fill="#ffffff" opacity=".23"/>'+ (label?'<text x="'+x+'" y="'+(y+.6)+'" text-anchor="middle" dominant-baseline="central" fill="#13243a" font-size="'+(r>=22?19:r>=15?13:10)+'" font-weight="700">'+label+'</text>':'')+'</g>'}
+function bond(a,b,opacity,width=4,dash=false){return '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(dash?'#a6c4a5':'#e0e8ef')+'" stroke-opacity="'+clamp(opacity)+'" stroke-width="'+width+'" stroke-linecap="round"'+(dash?' stroke-dasharray="3 5"':'')+'/>'}
+function caption(x,y,str,a=1){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#d6e5f7" fill-opacity="'+clamp(a)+'" font-size="12" font-weight="550">'+str+'</text>'}
+function drawOxygen(t,b){const p1=pos(146,93,61,79,t),p2=pos(214,93,299,110,t);oxygen.innerHTML=bond({x:p1.x,y:p1.y-5},{x:p2.x,y:p2.y-5},b,3)+bond({x:p1.x,y:p1.y+5},{x:p2.x,y:p2.y+5},b,3)+atom(p1.x,p1.y,28,"O",C.O)+atom(p2.x,p2.y,28,"O",C.O)+caption(180,167,"Двойная ковалентная связь",b)}
+function drawWater(t,b){const o=pos(180,77,178,42,t),h1=pos(133,114,52,148,t),h2=pos(227,114,308,148,t);water.innerHTML=bond(o,h1,b,4)+bond(o,h2,b,4)+atom(o.x,o.y,27,"O",C.O)+atom(h1.x,h1.y,17,"H",C.H)+atom(h2.x,h2.y,17,"H",C.H)+caption(180,172,"Две ковалентные связи",b)}
+// Three by two honeycomb cells. The shared edges and vertices are deduplicated.
+const verts=[],edges=[],lookup=new Map(),es=new Set(),r=25;
+function vertex(x,y){const k=Math.round(x*100)+":"+Math.round(y*100);if(lookup.has(k))return lookup.get(k);const i=verts.length;lookup.set(k,i);verts.push({x,y});return i}
+for(let col=0;col<4;col++)for(let row=0;row<2;row++){const cx=113+col*r*1.5,cy=56+row*r*Math.sqrt(3)+(col%2)*r*Math.sqrt(3)/2;const ids=[];for(let i=0;i<6;i++)ids.push(vertex(cx+r*Math.cos(i*Math.PI/3),cy+r*Math.sin(i*Math.PI/3)));for(let i=0;i<6;i++){const a=ids[i],b=ids[(i+1)%6],k=Math.min(a,b)+":"+Math.max(a,b);if(!es.has(k)){es.add(k);edges.push([a,b])}}}
+function drawGraphite(t,b){const points=verts.map((v,i)=>pos(v.x,v.y,25+hash(i+3)*310,25+hash(i+103)*133,t));let s="";for(const [a,c] of edges)s+=bond(points[a],points[c],b*.88,2.4);points.forEach((v,i)=>s+=atom(v.x,v.y,7.4,"",C.C));s+=caption(180,189,"Фрагмент слоя графита",b);graphite.innerHTML=s}
+const saltNodes=[];for(let row=0;row<4;row++)for(let col=0;col<6;col++)saltNodes.push({x:77+col*41,y:29+row*41,kind:(row+col)%2?"Cl":"Na",row,col});
+function drawSalt(t,b){const ps=saltNodes.map((v,i)=>({...v,...pos(v.x,v.y,25+hash(i+292)*310,20+hash(i+491)*141,t)}));let s="";for(let i=0;i<ps.length;i++){const p=ps[i];if(p.col<5)s+=bond(p,ps[i+1],b*.50,1.4,true);if(p.row<3)s+=bond(p,ps[i+6],b*.50,1.4,true)}for(const p of ps)s+=atom(p.x,p.y,p.kind==="Na"?11:15,p.kind==="Na"?"Na⁺":"Cl⁻",C[p.kind]);s+=caption(180,188,"Фрагмент ионной решётки",b);salt.innerHTML=s}
+const configs=[["oxygen",drawOxygen],["water",drawWater],["graphite",drawGraphite],["salt",drawSalt]];
+const states=configs.map(([id,render])=>({id,render,progress:0,playing:false,play:document.querySelector('[data-play="'+id+'"]'),restart:document.querySelector('[data-restart="'+id+'"]')}));
+function drawState(s){const t=smooth(s.progress),b=smooth((s.progress-.46)/.48);s.render(t,b);s.play.textContent=s.playing?"Пауза":s.progress>0&&s.progress<1?"Продолжить":"Пуск";s.play.setAttribute("aria-pressed",String(s.playing))}
+function pauseOthers(s){for(const other of states)if(other!==s&&other.playing){other.playing=false;drawState(other)}}
+function start(s,repeat=false){pauseOthers(s);if(repeat||s.progress>=1)s.progress=0;s.playing=true;drawState(s)}
+function frame(ts){const dt=Math.min(.08,(ts-(last||ts))/1000);last=ts;for(const s of states){if(s.playing){s.progress=Math.min(1,s.progress+dt/5.5);if(s.progress>=1)s.playing=false;drawState(s)}}requestAnimationFrame(frame)}
+for(const s of states){s.play.addEventListener("click",()=>{if(s.playing){s.playing=false;drawState(s)}else start(s)});s.restart.addEventListener("click",()=>start(s,true));drawState(s)}
+requestAnimationFrame(frame)
+})();
+</script>
+</body></html>

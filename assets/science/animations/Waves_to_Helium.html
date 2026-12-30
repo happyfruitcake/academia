@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От волн к атому гелия</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1528;--panel:#12223a;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 47%,#223857 0%,#101e35 54%,#0b1425 95%);height:clamp(320px,47vw,470px)}
+canvas{display:block;width:100%;height:100%}.stage-title{position:absolute;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.label{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}#stageName{font-weight:650;color:var(--gold);text-align:right}
+#caption{min-height:3em;margin:14px 0 10px;color:#dce7fa;font-size:clamp(15px,2.4vw,17px)}
+#timeline{width:100%;accent-color:var(--gold);margin:8px 0}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{border:1px solid #344964;border-radius:10px;padding:10px 8px;min-height:55px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;text-align:left;line-height:1.25}.step[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#25344a}.step:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.step span{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){main{padding:18px 12px}.stage{height:340px;border-radius:17px}.stage-title{top:12px;left:12px;right:12px}.label{font-size:10px}.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:span 2}.btn{flex-grow:1}#clock{flex-basis:100%;text-align:right}#caption{min-height:4.5em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>От волн к атому гелия</h1><p>Колебания → элементарные частицы → нуклоны → атом гелия-4</p></header>
+<section class="stage">
+<canvas id="scene" role="img" aria-label="Последовательная анимация от трёх волн к электрону и кваркам, образованию двух протонов и двух нейтронов и атому гелия-4."></canvas>
+<div class="stage-title"><span class="label">Модель строения вещества</span><span id="stageName" aria-live="polite">Колебания</span></div>
+</section>
+<div id="caption" aria-live="polite">Три условные волновые формы показывают разные квантовые состояния.</div>
+<input id="timeline" type="range" min="0" max="25" step=".01" value="0" aria-label="Время анимации">
+<div class="controls"><button type="button" class="btn primary" id="play">Пауза</button><button type="button" class="btn" id="restart">Сначала</button><span id="clock">0:00 / 0:25</span></div>
+<nav class="steps" aria-label="Этапы анимации">
+<button class="step" data-t="0.8" data-i="0" aria-current="step"><span>Этап 1</span>Колебания</button>
+<button class="step" data-t="6.4" data-i="1"><span>Этап 2</span>Частицы</button>
+<button class="step" data-t="11.5" data-i="2"><span>Этап 3</span>Кварки</button>
+<button class="step" data-t="15.3" data-i="3"><span>Этап 4</span>Нуклоны</button>
+<button class="step" data-t="24" data-i="4"><span>Этап 5</span>Атом</button>
+</nav>
+<p class="note"><strong>Научная оговорка.</strong> Теория струн экспериментально не подтверждена; волны здесь — условные изображения разных квантовых состояний. Дополнительные кварки и второй электрон вводятся в схему как уже существующие частицы, а не рождаются самопроизвольно. Гелий-4 (⁴He) содержит два протона, два нейтрона и два электрона. Соединение частиц показано схематически, без моделирования ядерных реакций.</p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),timeline=document.getElementById("timeline"),play=document.getElementById("play"),restart=document.getElementById("restart"),clock=document.getElementById("clock"),stageName=document.getElementById("stageName"),caption=document.getElementById("caption");
+const TOTAL=25,COLORS={e:"#81d9ff",u:"#ffbc77",d:"#e98db6",p:"#eea87e",n:"#a5b9ef"};
+const stages=[
+{label:"Колебания",text:"Три условные формы колебаний соответствуют разным квантовым состояниям."},
+{label:"Элементарные частицы",text:"При изменении масштаба три состояния изображаются как точечные частицы: электрон, u-кварк и d-кварк."},
+{label:"Группы кварков",text:"Для ядра гелия-4 нужны четыре нуклона. В схему добавляются уже существующие кварки и второй электрон."},
+{label:"Протоны и нейтроны",text:"Сильное взаимодействие связывает кварки: uud образуют протон, udd — нейтрон. Всего два протона и два нейтрона."},
+{label:"Атом гелия-4",text:"Два протона и два нейтрона образуют ядро. Два электрона связаны с ядром; голубое облако условно показывает их распределение."}];
+let w=0,h=0,time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=0,shown=-1;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},between=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(time)}
+new ResizeObserver(resize).observe(scene);
+function opacity(a){return clamp(a)}
+function rgb(hex){return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]}
+function rgba(hex,a){return "rgba("+rgb(hex).join(",")+","+opacity(a)+")"}
+function glow(x,y,r,c,a){if(a<=0||r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function text(str,x,y,o={}){if(!str)return;ctx.save();ctx.globalAlpha=opacity(o.a??1);ctx.font=(o.bold?"650 ":"500 ")+(o.size||14)+"px system-ui, sans-serif";ctx.textAlign=o.align||"center";ctx.textBaseline=o.base||"middle";ctx.fillStyle=o.color||"#edf4ff";ctx.fillText(str,x,y);ctx.restore()}
+function ball(x,y,r,c,a,symbol="",glowing=true){if(a<=.001||r<.2)return;if(glowing)glow(x,y,r*2.7,c,a*.28);ctx.save();ctx.globalAlpha=opacity(a);const g=ctx.createRadialGradient(x-r*.32,y-r*.35,r*.08,x,y,r);g.addColorStop(0,"#ffffff");g.addColorStop(.28,c);g.addColorStop(1,rgba(c,.58));ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=rgba(c,.9);ctx.lineWidth=1;ctx.stroke();ctx.restore();if(symbol&&r>7)text(symbol,x,y,{color:"#152238",size:Math.min(16,r*1.1),bold:true,a})}
+function line(x1,y1,x2,y2,c,a,width=1){ctx.save();ctx.strokeStyle=rgba(c,a);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+function wave(cx,cy,half,amp,n,phase,c,a){if(half<.35||a<.01)return;ctx.save();ctx.lineCap="round";ctx.lineJoin="round";for(let pass=0;pass<2;pass++){ctx.beginPath();for(let i=0;i<=200;i++){const f=i/200,x=cx+half*(2*f-1),envelope=Math.pow(Math.sin(Math.PI*f),.62),y=cy+amp*envelope*Math.sin(Math.PI*2*n*f-phase);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.lineWidth=pass?2.9:10;ctx.strokeStyle=rgba(c,a*(pass?.98:.15));ctx.shadowColor=c;ctx.shadowBlur=pass?9:17;ctx.stroke()}ctx.restore()}
+function groupRing(x,y,r,c,a){if(a<.01)return;glow(x,y,r*1.45,c,a*.10);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=rgba(c,a*.11);ctx.fill();ctx.strokeStyle=rgba(c,a*.86);ctx.lineWidth=1.5;ctx.stroke();ctx.restore()}
+function stageFor(t){return t<3.7?0:t<7.2?1:t<12?2:t<17?3:4}
+function updateLabels(){const st=stageFor(time);if(st!==shown){shown=st;stageName.textContent=stages[st].label;caption.textContent=stages[st].text;document.querySelectorAll(".step").forEach(b=>{if(+b.dataset.i===st)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}timeline.value=time.toFixed(2);clock.textContent="0:"+String(Math.floor(time)).padStart(2,"0")+" / 0:25";play.textContent=playing?"Пауза":time>=TOTAL?"Повторить":"Продолжить"}
+function field(){ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle="rgba(136,169,202,.10)";ctx.lineWidth=1;const s=31;for(let x=w*.5%s;x<w;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=h*.5%s;y<h;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore()}
+function draw(t){
+ if(!w||!h)return;field();
+ const small=w<520,cx=w*.5,cy=h*.50,unit=Math.min(w,h),rad=Math.min(w*.104,h*.116),quarkR=rad*.23,partR=small?17:20;
+ const rows=[h*.27,h*.50,h*.73],kinds=["e","u","d"];
+ const collapse=between(t,3.7,6.6),organize=between(t,7.2,11.3),extras=between(t,8.0,9.5),bind=between(t,12.0,14.7),assemble=between(t,17.0,20.8),cloud=between(t,19.5,23),final=between(t,21.5,24);
+ const waveX=w*.50,half=w*(small?.40:.32),amp=Math.min(h*.073,28),phase=t*5;
+ for(let i=0;i<3;i++){let c=COLORS[kinds[i]],y=rows[i];wave(waveX,y,half*(1-collapse),amp*(1-collapse),[2,3,5][i],phase*(1+i*.12),c,1-collapse);text(["Электронное состояние","Состояние u-кварка","Состояние d-кварка"][i],waveX,y-amp-19,{a:1-between(t,3.7,6.3),color:c,size:small?12:15})}
+ const particleAlpha=between(t,4.6,6.25);
+ const R=lerp(rad,unit*.057,assemble),qR=lerp(quarkR,unit*.015,assemble);
+ const mid=[{x:w*.46,y:h*.30,type:"p"},{x:w*.79,y:h*.30,type:"n"},{x:w*.46,y:h*.69,type:"p"},{x:w*.79,y:h*.69,type:"n"}];
+ const offset=unit*.057;
+ const end=[{x:cx-offset,y:cy-offset},{x:cx+offset,y:cy-offset},{x:cx-offset,y:cy+offset},{x:cx+offset,y:cy+offset}];
+ const groups=mid.map((v,i)=>({x:lerp(v.x,end[i].x,assemble),y:lerp(v.y,end[i].y,assemble),type:v.type}));
+ const offsets=[[-.42,-.33],[.42,-.33],[0,.43]];
+ const qList=[];for(let g=0;g<4;g++){const arr=mid[g].type==="p"?["u","u","d"]:["u","d","d"];arr.forEach((k,i)=>qList.push([k,g,i,g===0&&(i===0||i===2)]))}
+ function qTarget(g,i){return{x:mid[g].x+offsets[i][0]*rad,y:mid[g].y+offsets[i][1]*rad}}
+ function qFinal(g,i){return{x:groups[g].x+offsets[i][0]*R,y:groups[g].y+offsets[i][1]*R}}
+ // Two electrons remain separate while the four nucleons form.
+ for(let i=0;i<2;i++){const eFrom=i===0?{x:waveX,y:rows[0]}:{x:w*.14,y:h*.64},eMid={x:w*.14,y:h*(i===0?.37:.64)},eEnd={x:cx+(i===0?-1:1)*Math.min(w*.25,h*.30),y:cy+(i===0?-1:1)*h*.11};
+ const e={x:lerp(lerp(eFrom.x,eMid.x,organize),eEnd.x,assemble),y:lerp(lerp(eFrom.y,eMid.y,organize),eEnd.y,assemble)};
+ const a=(i===0?particleAlpha:extras)*(1-cloud),r=lerp(partR,Math.max(3,partR*.48),assemble);
+ ball(e.x,e.y,r,COLORS.e,a,"e⁻");text("Электрон",e.x,e.y+partR+15,{color:COLORS.e,a:a*(1-assemble),size:small?10:14});
+ }
+ // Nucleon boundaries and symbolic connections.
+ for(const g of groups)groupRing(g.x,g.y,R,COLORS[g.type],bind);
+ for(let g=0;g<4;g++){const qs=[0,1,2].map(i=>qFinal(g,i));for(let i=0;i<3;i++){const j=(i+1)%3;line(qs[i].x,qs[i].y,qs[j].x,qs[j].y,"#f1e4cd",bind*.50,small?1.2:1.8)}}
+ for(const [kind,g,i,original] of qList){const q0=qTarget(g,i),q1=qFinal(g,i),source=original?{x:waveX,y:rows[kind==="u"?1:2]}:q0;
+ const x=lerp(lerp(source.x,q0.x,organize),q1.x,assemble),y=lerp(lerp(source.y,q0.y,organize),q1.y,assemble);
+ const a=original?particleAlpha:extras,r=lerp(original?partR:quarkR,qR,organize);
+ ball(x,y,r,COLORS[kind],a,assemble>.55?"":kind,assemble<.8);
+ if(original)text(kind+"-кварк",x,y+partR+17,{color:COLORS[kind],a:particleAlpha*(1-organize),size:small?12:15});
+ }
+ const groupLabel=between(t,9.8,11.8)*(1-assemble);
+ for(let g=0;g<4;g++){const v=groups[g],isP=v.type==="p";
+ text(isP?"u + u + d":"u + d + d",mid[g].x,mid[g].y+rad+16,{a:groupLabel*(1-bind),size:small?12:16,color:COLORS[v.type],bold:true});
+ text(isP?"Протон · uud":"Нейтрон · udd",v.x,v.y+R+16,{a:bind*(1-assemble),size:small?11:14,color:COLORS[v.type],bold:true})}
+ if(assemble>.002){
+ const cloudR=Math.min(w*.33,h*.33),rr=cloudR*lerp(.60,1,cloud);
+ ctx.save();const eg=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);eg.addColorStop(0,rgba(COLORS.e,.24*cloud));eg.addColorStop(.37,rgba(COLORS.e,.16*cloud));eg.addColorStop(.72,rgba(COLORS.e,.055*cloud));eg.addColorStop(1,rgba(COLORS.e,0));ctx.fillStyle=eg;ctx.fillRect(cx-rr,cy-rr,rr*2,rr*2);ctx.restore();
+ ctx.save();for(let j=0;j<320;j++){const f=(j+.5)/320,angle=j*2.39996323,r=rr*Math.pow(f,.68)*(.85+.15*Math.sin(j*17.301));const x=cx+Math.cos(angle)*r,y=cy+Math.sin(angle)*r*.91;ctx.fillStyle=rgba(COLORS.e,cloud*.16*(1-f));ctx.beginPath();ctx.arc(x,y,small?.85:1.2,0,Math.PI*2);ctx.fill()}ctx.restore();
+ for(const g of groups)groupRing(g.x,g.y,R,COLORS[g.type],assemble);
+ for(const [kind,g,i] of qList){const v=qFinal(g,i);ball(v.x,v.y,qR,COLORS[kind],assemble,"",false)}
+ text("⁴He — гелий-4",cx,cy-rr-19,{color:"#f4d6aa",a:final,bold:true,size:small?17:22});
+ const ly=cy+rr+22;
+ text("Ядро: 2 протона + 2 нейтрона",cx,ly,{a:final,color:"#e5d5c7",size:small?12:15});
+ text("Электронное облако: 2 электрона",cx,ly+21,{a:final,color:COLORS.e,size:small?12:15});
+ }
+}
+function frame(ts){const dt=Math.min(.075,(ts-(last||ts))/1000);last=ts;if(playing){time=Math.min(TOTAL,time+dt);if(time===TOTAL)playing=false}draw(time);updateLabels();requestAnimationFrame(frame)}
+play.addEventListener("click",()=>{if(time>=TOTAL)time=0;playing=!playing;updateLabels()});
+restart.addEventListener("click",()=>{time=0;playing=true;updateLabels();draw(time)});
+timeline.addEventListener("input",()=>{time=Number(timeline.value);playing=false;updateLabels();draw(time)});
+document.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{time=Number(b.dataset.t);playing=false;updateLabels();draw(time)}));
+resize();updateLabels();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

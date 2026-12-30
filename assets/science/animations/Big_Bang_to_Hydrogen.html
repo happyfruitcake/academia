@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От Большого взрыва к водороду</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#0b1528;--panel:#12223a;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#111b30;height:clamp(340px,48vw,480px)}
+canvas{display:block;width:100%;height:100%}.stage-title{position:absolute;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.label{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#b1d9e8}#stageName{font-weight:650;color:var(--gold);text-align:right}
+#caption{min-height:3em;margin:14px 0 10px;color:#dce7fa;font-size:clamp(15px,2.4vw,17px)}
+#timeline{width:100%;accent-color:var(--gold);margin:8px 0}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{border:1px solid #344964;border-radius:10px;padding:10px 8px;min-height:60px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;text-align:left;line-height:1.25}.step[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#25344a}.step:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.step span{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--cyan)}#cosmicTime{font-weight:650;color:#fff4d8}
+@media(max-width:600px){main{padding:18px 12px}.stage{height:350px;border-radius:17px}.stage-title{top:12px;left:12px;right:12px}.label{font-size:10px}.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:span 2}.btn{flex-grow:1}#clock{flex-basis:100%;text-align:right}#caption{min-height:5.5em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>От Большого взрыва к водороду</h1><p>Как расширение и охлаждение ранней Вселенной привели к появлению первых атомов.</p></header>
+<section class="stage">
+<canvas id="scene" role="img" aria-label="Расширение ранней Вселенной, кварк-глюонная плазма, образование свободных протонов и атомов водорода."></canvas>
+<div class="stage-title"><span class="label" id="cosmicTime">Самые ранние мгновения</span><span id="stageName" aria-live="polite">Горячая Вселенная</span></div>
+</section>
+<div id="caption" aria-live="polite">Вселенная расширяется: увеличиваются расстояния между областями пространства, падает температура.</div>
+<input id="timeline" type="range" min="0" max="30" step=".01" value="0" aria-label="Время анимации">
+<div class="controls"><button type="button" class="btn primary" id="play">Пауза</button><button type="button" class="btn" id="restart">Сначала</button><span id="clock">0:00 / 0:30</span></div>
+<nav class="steps" aria-label="Этапы анимации">
+<button class="step" data-t="1.5" data-i="0" aria-current="step"><span>Ранние мгновения</span>Большой взрыв</button>
+<button class="step" data-t="7.5" data-i="1"><span>Микросекунды</span>Кварк-глюонная плазма</button>
+<button class="step" data-t="14.8" data-i="2"><span>Охлаждение</span>Протоны</button>
+<button class="step" data-t="18.8" data-i="3"><span>Несколько минут</span>Ядра водорода</button>
+<button class="step" data-t="29" data-i="4"><span>380 000 лет</span>Атомы водорода</button>
+</nav>
+<p class="note"><strong>Как читать модель.</strong> Большой взрыв не был взрывом вещества из центра в пустое пространство: здесь показано расширение условного участка самой Вселенной. Изображения частиц и облаков схематичны. Масштабы, скорости и интервалы анимации не пропорциональны действительным; другие частицы, антиматерия и образование ядер гелия не показаны подробно. <a href="https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma/" target="_blank" rel="noopener">CERN: кварк-глюонная плазма</a> · <a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/" target="_blank" rel="noopener">NASA: Большой взрыв</a></p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),timeline=document.getElementById("timeline"),play=document.getElementById("play"),restart=document.getElementById("restart"),clock=document.getElementById("clock"),stageName=document.getElementById("stageName"),cosmicTime=document.getElementById("cosmicTime"),caption=document.getElementById("caption");
+const TOTAL=30,C={u:"#ffbc77",d:"#f29abe",e:"#88d9ff",g:"#fbe2a0",p:"#eea87e"};
+const stages=[
+{label:"Горячая Вселенная",when:"Самые ранние мгновения",text:"Большой взрыв — ранняя горячая и плотная Вселенная. Пространство расширяется, температура постепенно падает."},
+{label:"Кварк-глюонная плазма",when:"Первые микросекунды",text:"В чрезвычайно горячей плазме кварки и глюоны ещё не заключены внутри отдельных протонов и нейтронов. Свободно движутся и другие частицы."},
+{label:"Образование нуклонов",when:"После охлаждения плазмы",text:"Кварки связываются в адроны, в том числе протоны (uud) и нейтроны (udd). Здесь следим за четырьмя будущими протонами."},
+{label:"Ядра водорода",when:"Через несколько минут",text:"Свободный протон — это ядро обычного водорода. Часть протонов и нейтронов образует более сложные ядра, в частности гелий. Электроны пока не связаны с ядрами."},
+{label:"Рекомбинация",when:"Примерно 380 000 лет",text:"При дальнейшем охлаждении электроны связываются с протонами. Возникают нейтральные атомы водорода; фотоны могут свободнее распространяться."}];
+let w=0,h=0,time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=0,shown=-1;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},between=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,fract=v=>v-Math.floor(v),hash=i=>fract(Math.sin(i*78.233+9.171)*43758.5453);
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(time)}
+new ResizeObserver(resize).observe(scene);
+function rgba(hex,a){return "rgba("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(",")+","+clamp(a)+")"}
+function glow(x,y,r,c,a){if(a<=.001||r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function text(str,x,y,o={}){if(!str)return;ctx.save();ctx.globalAlpha=clamp(o.a??1);ctx.font=(o.bold?"650 ":"500 ")+(o.size||14)+"px system-ui, sans-serif";ctx.textAlign=o.align||"center";ctx.textBaseline="middle";ctx.fillStyle=o.color||"#edf4ff";ctx.fillText(str,x,y);ctx.restore()}
+function ball(x,y,r,c,a,symbol="",glowing=true){if(a<=.001||r<.2)return;if(glowing)glow(x,y,r*2.7,c,a*.28);ctx.save();ctx.globalAlpha=clamp(a);const g=ctx.createRadialGradient(x-r*.32,y-r*.35,r*.08,x,y,r);g.addColorStop(0,"#ffffff");g.addColorStop(.28,c);g.addColorStop(1,rgba(c,.58));ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=rgba(c,.9);ctx.lineWidth=1;ctx.stroke();ctx.restore();if(symbol&&r>7)text(symbol,x,y,{color:"#152238",size:Math.min(16,r*1.1),bold:true,a})}
+function line(x1,y1,x2,y2,c,a,width=1){ctx.save();ctx.strokeStyle=rgba(c,a);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+function wave(x,y,length,amp,angle,phase,c,a){if(a<.01)return;ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();for(let i=0;i<42;i++){const f=i/41,X=length*(f-.5),Y=amp*Math.sin(f*Math.PI*5+phase)*Math.sin(Math.PI*f);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.strokeStyle=rgba(c,a);ctx.lineWidth=2;ctx.shadowColor=c;ctx.shadowBlur=6;ctx.stroke();ctx.restore()}
+function ring(x,y,r,c,a){if(a<.01)return;glow(x,y,r*1.65,c,a*.12);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=rgba(c,a*.12);ctx.fill();ctx.strokeStyle=rgba(c,a*.80);ctx.lineWidth=1.5;ctx.stroke();ctx.restore()}
+function stageFor(t){return t<5?0:t<10?1:t<16?2:t<21?3:4}
+function updateLabels(){const st=stageFor(time);if(st!==shown){shown=st;stageName.textContent=stages[st].label;cosmicTime.textContent=stages[st].when;caption.textContent=stages[st].text;document.querySelectorAll(".step").forEach(b=>{if(+b.dataset.i===st)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}timeline.value=time.toFixed(2);clock.textContent="0:"+String(Math.floor(time)).padStart(2,"0")+" / 0:30";play.textContent=playing?"Пауза":time>=TOTAL?"Повторить":"Продолжить"}
+function backdrop(t){const hot=1-between(t,0,16),cool=between(t,12,30);ctx.clearRect(0,0,w,h);const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,rgba("#cf552e",hot*.56));g.addColorStop(.52,rgba("#e5953c",hot*.24));g.addColorStop(1,rgba("#254473",.45+cool*.18));ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ // A grid of increasing spacing illustrates expansion of space, not matter ejected from a point.
+ const spacing=lerp(17,54,between(t,0,15));ctx.save();ctx.strokeStyle="rgba(210,222,238,"+(.1+.08*hot)+")";ctx.lineWidth=1;for(let x=(w*.3)%spacing;x<w;x+=spacing){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=(h*.4)%spacing;y<h;y+=spacing){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+ const a=1-between(t,4,10);for(let i=0;i<95;i++){let x=hash(i+1)*w,y=hash(i+401)*h;let flicker=.45+.45*Math.sin(t*5+i);glow(x,y,6+hash(i+91)*12,"#ffd78b",a*flicker*.20)}
+}
+function moving(i,t,scale=1){const x=w*(.12+.76*hash(i+13)),y=h*(.20+.60*hash(i+52)),ax=Math.min(w*.09,36)*scale,ay=Math.min(h*.10,34)*scale;return{x:x+ax*Math.sin(t*(.9+hash(i+71)*1.5)+i),y:y+ay*Math.cos(t*(1.1+hash(i+921)*1.3)+i*1.7)}}
+function draw(t){if(!w||!h)return;backdrop(t);
+ const sm=w<560,unit=Math.min(w,h),cx=w*.5,cy=h*.50;
+ const qReveal=between(t,3,6.6),gFade=1-between(t,10,14.4),bind=between(t,10,15),pack=between(t,16,19.5),attach=between(t,21.5,26.8),neutral=between(t,25,29);
+ const qR=sm?10:13,protonR=lerp(unit*.085,unit*.035,pack),atomR=Math.min(w*.14,h*.15),offset=[[-.43,-.33],[.43,-.33],[0,.44]];
+ const centers=[{x:w*.28,y:h*.34},{x:w*.72,y:h*.34},{x:w*.28,y:h*.68},{x:w*.72,y:h*.68}];
+ const phase=t*3.5;
+ if(t<10){const a=1-between(t,3,7);text("Пространство расширяется",cx,h*.88,{a,color:"#fff0d6",bold:true,size:sm?14:18});}
+ // The plasma fills the shown patch with partons and other particles.
+ for(let i=0;i<18;i++){const p=moving(i+100,t);wave(p.x,p.y,sm?28:40,sm?4:6,i*1.9+t*.17,phase+i,C.g,qReveal*gFade*.72)}
+ for(let i=0;i<16;i++){const p=moving(i+210,t),kind=i%2?"u":"d";ball(p.x,p.y,sm?4:5,C[kind],qReveal*gFade*.38,"",false)}
+ // Focus on 12 representative quarks forming four protons. Other hadrons are not followed.
+ for(let g=0;g<4;g++){const c=centers[g];ring(c.x,c.y,protonR,C.p,bind);for(let i=0;i<3;i++){const j=(i+1)%3;line(c.x+offset[i][0]*protonR,c.y+offset[i][1]*protonR,c.x+offset[j][0]*protonR,c.y+offset[j][1]*protonR,C.g,bind*.49,1.5)}}
+ for(let g=0;g<4;g++)for(let i=0;i<3;i++){const c=centers[g],v=moving(g*3+i,t),tx=c.x+offset[i][0]*protonR,ty=c.y+offset[i][1]*protonR,kind=i===2?"d":"u";ball(lerp(v.x,tx,bind),lerp(v.y,ty,bind),lerp(qR,unit*.010,pack),C[kind],qReveal,pack<.65?kind:"",pack<.5)}
+ const eReveal=between(t,7.5,10.5);
+ for(let i=0;i<4;i++){const c=centers[i],v=moving(350+i,t,.85),ang=[-1.0,1.0,-2.0,2.0][i],at={x:c.x+atomR*Math.cos(ang),y:c.y+atomR*Math.sin(ang)};const approach=between(t,21,26);
+ const e={x:lerp(v.x,at.x,approach),y:lerp(v.y,at.y,approach)};ball(e.x,e.y,lerp(sm?10:12,4,approach),C.e,eReveal*(1-neutral),"e⁻");}
+ // A small group of symbols identifies the plasma constituents.
+ const legend=qReveal*gFade;
+ if(legend>.01){const y=h*.91,items=[["u","u-кварк",C.u],["d","d-кварк",C.d],["g","глюон",C.g]],xs=[w*.20,w*.50,w*.79];for(let i=0;i<3;i++){const [s,l,col]=items[i],x=xs[i];if(s==="g")wave(x-(sm?34:45),y,21,4,0,phase,col,legend);else ball(x-(sm?34:45),y,7,col,legend,"",false);text(l,x+(sm?1:4),y,{a:legend,color:col,size:sm?11:13})}}
+ // Label bound quarks as protons, and distinguish nucleus from neutral atom via electron cloud.
+ const pLab=bind*(1-pack),nLab=pack*(1-neutral);
+ for(const c of centers){text("Протон · uud",c.x,c.y+protonR+15,{a:pLab,color:C.p,size:sm?12:15,bold:true});text("Ядро H⁺",c.x,c.y+protonR+17,{a:nLab,color:C.p,size:sm?12:15,bold:true})}
+ if(attach>.002){for(const c of centers){let rr=atomR*lerp(.5,1,attach);glow(c.x,c.y,rr*1.18,C.e,.32*attach);ctx.save();for(let j=0;j<90;j++){const f=(j+.5)/90,ang=j*2.39996323,r=rr*Math.pow(f,.69);ctx.fillStyle=rgba(C.e,attach*.25*(1-f));ctx.beginPath();ctx.arc(c.x+Math.cos(ang)*r,c.y+Math.sin(ang)*r*.90,sm?.85:1.05,0,Math.PI*2);ctx.fill()}ctx.restore();ring(c.x,c.y,protonR,C.p,attach);for(let i=0;i<3;i++)ball(c.x+offset[i][0]*protonR,c.y+offset[i][1]*protonR,unit*.010,C[i===2?"d":"u"],attach,"",false);text("H",c.x,c.y-rr-7,{a:neutral,color:"#dfedff",size:sm?17:22,bold:true})}
+ // Photons move across the now relatively transparent medium.
+ for(let j=0;j<5;j++){const x=w*(fract((t-21)*.10+hash(j+923))),y=h*(.26+.5*hash(j+754));wave(x,y,sm?24:40,4,.1,phase+j,"#f6da99",neutral*.50)}
+ text("1 протон + 1 электрон = атом водорода",cx,h*.90,{a:neutral,color:"#d7eaff",size:sm?12:16,bold:true})}
+}
+function frame(ts){const dt=Math.min(.075,(ts-(last||ts))/1000);last=ts;if(playing){time=Math.min(TOTAL,time+dt);if(time===TOTAL)playing=false}draw(time);updateLabels();requestAnimationFrame(frame)}
+play.addEventListener("click",()=>{if(time>=TOTAL)time=0;playing=!playing;updateLabels()});restart.addEventListener("click",()=>{time=0;playing=true;updateLabels();draw(time)});timeline.addEventListener("input",()=>{time=Number(timeline.value);playing=false;updateLabels();draw(time)});document.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{time=Number(b.dataset.t);playing=false;updateLabels();draw(time)}));resize();updateLabels();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
