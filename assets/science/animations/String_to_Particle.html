@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Струна и частица</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0b1528;--panel:#142239;--ink:#eef4ff;--muted:#a9bad3;--line:#394d68;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#273858 0%,var(--bg) 62%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:30px 20px 34px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}header{margin-bottom:20px}.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 47%,#223857 0%,#101e35 45%,#0b1425 83%);height:clamp(270px,49vw,480px)}canvas{display:block;width:100%;height:100%}.stage-title{position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;pointer-events:none}.label{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}#kind{font-weight:650;color:var(--gold);text-align:right}#stageCaption{position:absolute;left:12px;right:12px;bottom:15px;text-align:center;color:#e1e9fa;font-size:clamp(13px,3vw,16px);pointer-events:none}.controls{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:17px 0}.control{padding:16px;background:#142239;border:1px solid var(--line);border-radius:16px}.control h2{margin:0 0 10px;font-size:15px;font-weight:600}.flex{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#182234}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:650}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--gold);margin:7px 0}.ends{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}.status{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.status div{font-size:14px;color:var(--muted)}.status strong{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}.note{font-size:13px;color:var(--muted);margin-top:20px} @media(max-width:680px){main{padding:20px 12px}.controls{grid-template-columns:1fr;gap:10px}.status{grid-template-columns:1fr}.stage-title{top:12px;left:13px;right:13px}.label{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>От струны к частице</h1><p>Как разные квантовые состояния могут проявляться в виде элементарных частиц.</p></header>
+<section class="stage" aria-label="Анимация колеблющейся струны и изменения масштаба">
+<canvas id="scene" role="img" aria-label="Замкнутая пространственная струна колеблется; при отдалении ее структура становится неразличимой."></canvas>
+<div class="stage-title"><span class="label">Масштаб наблюдения</span><span id="kind" aria-live="polite">Видна струна</span></div>
+<div id="stageCaption">Мы рассматриваем условную форму колебания.</div>
+</section>
+<div class="controls">
+<section class="control"><h2>Состояние струны</h2><div class="flex" id="modes">
+<button class="btn" type="button" data-mode="0" aria-pressed="true">Форма A</button>
+<button class="btn" type="button" data-mode="1" aria-pressed="false">Форма B</button>
+<button class="btn" type="button" data-mode="2" aria-pressed="false">Форма C</button>
+</div><div style="margin-top:11px"><button class="btn" id="pause" type="button" aria-pressed="false">Пауза колебаний</button></div></section>
+<section class="control"><h2><label for="zoom">Изменить масштаб</label></h2><input id="zoom" type="range" min="0" max="100" value="100" step="1"><div class="ends"><span>Частица</span><span>Струна</span></div><div class="flex"><button class="btn primary" type="button" id="travel">Отдалить камеру</button><button class="btn" type="button" id="near">Приблизить</button></div></section>
+</div>
+<section class="status" aria-label="Физическая интерпретация">
+<div><strong>Масса</strong>Связана с энергией квантового состояния.</div>
+<div><strong>Спин</strong>Характеризует квантовые свойства частицы.</div>
+<div><strong>Заряд</strong>Зависит от состояния и конкретной модели теории.</div>
+</section>
+<p class="note">Это условная иллюстрация, а не физически точная модель струны. При отдалении струна не превращается в шарик: её внутренняя структура лишь перестаёт быть различимой. Теория струн экспериментально не подтверждена.</p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),zoom=document.getElementById("zoom"),kind=document.getElementById("kind"),caption=document.getElementById("stageCaption"),travel=document.getElementById("travel"),pause=document.getElementById("pause");
+let w=0,h=0,mode=0,scale=1,target=1,phase=0,last=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,cycle=0,currentMode=0,lastState="",auto=false;
+const modes=[{n:2,amp:.17,hue:187},{n:3,amp:.21,hue:41},{n:5,amp:.12,hue:275}];
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(resize).observe(scene);resize();
+function setMode(n){mode=n;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.mode===mode)))}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(+b.dataset.mode)));
+function setZoom(v){target=Math.max(0,Math.min(1,v));zoom.value=Math.round(target*100);travel.textContent=target<.5?"Приблизить камеру":"Отдалить камеру"}
+zoom.addEventListener("input",()=>{auto=false;setZoom(+zoom.value/100)});
+travel.addEventListener("click",()=>{auto=true;setZoom(target>.5?0:1)});
+document.getElementById("near").addEventListener("click",()=>{auto=true;setZoom(1)});
+function updatePause(){pause.textContent=paused?"Возобновить колебания":"Пауза колебаний";pause.setAttribute("aria-pressed",String(paused))}
+pause.addEventListener("click",()=>{paused=!paused;updatePause()});updatePause();
+function ellipseGlow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c.replace("ALPHA",a));g.addColorStop(1,c.replace("ALPHA",0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function frame(ts){
+ const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ if(!paused)phase+=dt*2.35;
+ scale+=(target-scale)*(1-Math.exp(-dt*(auto?1.55:9)));
+ if(Math.abs(target-scale)<.0008){scale=target;auto=false}
+ currentMode+=(mode-currentMode)*(1-Math.exp(-dt*5));
+ const m=modes[mode],cx=w/2,cy=h*.48,base=Math.min(w,h)*.31, radius=base*Math.pow(0.012,1-scale),hue=m.hue;
+ ctx.clearRect(0,0,w,h);
+ // Quiet reference grid, retained while changing the observation scale.
+ ctx.save();ctx.strokeStyle="rgba(136,169,202,.13)";ctx.lineWidth=1;
+ const step=32;for(let x=cx%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=cy%step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+ const a=Math.max(0,Math.min(1,(scale-.18)/.21));
+ ellipseGlow(cx,cy,Math.max(28,radius*1.65),"hsla("+hue+",90%,67%,ALPHA)",.21);
+ // Project the same deforming loop in perspective; never substitute a literal ball.
+ const ps=[];const rot=.2*Math.sin(phase*.47)+.4;
+ const n=m.n;
+ for(let i=0;i<=200;i++){const t=2*Math.PI*i/200;const r=radius*(1+m.amp*Math.cos(n*t+phase));let x=r*Math.cos(t),y=r*Math.sin(t),z=radius*.26*Math.sin(n*t-phase*.95);let yy=y*Math.cos(rot)-z*Math.sin(rot),zz=y*Math.sin(rot)+z*Math.cos(rot);const p=1+zz/(base*2.8);ps.push([cx+x*p,cy+yy*.72*p,p])}
+ if(a>.003){ctx.save();ctx.lineJoin="round";ctx.lineCap="round";
+ for(let pass=0;pass<2;pass++){ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.strokeStyle="hsla("+hue+",100%,75%,"+(pass?.96*a:.2*a)+")";ctx.lineWidth=pass?2.7:11;ctx.shadowBlur=pass?12:20;ctx.shadowColor="hsla("+hue+",100%,75%,.8)";ctx.stroke()}ctx.restore();
+ }
+ const dotAlpha=1-a;if(dotAlpha>0){ctx.beginPath();ctx.arc(cx,cy,4.2,0,Math.PI*2);ctx.fillStyle="hsla("+hue+",100%,83%,"+dotAlpha+")";ctx.shadowColor="hsla("+hue+",100%,75%,.8)";ctx.shadowBlur=15;ctx.fill();ctx.shadowBlur=0}
+ const state=scale>.70?"string":scale>.22?"transition":"point";if(state!==lastState){lastState=state;kind.textContent=state==="string"?"Видна струна":state==="transition"?"Детали исчезают":"Точечная частица";caption.textContent=state==="string"?"Мы рассматриваем условную форму колебания.":state==="transition"?"Камера отдаляется: размер струны перестаёт быть различимым.":"Та же струна наблюдается как точечная частица."}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

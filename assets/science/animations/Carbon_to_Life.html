@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От углерода к жизни</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#0b1528;--panel:#12223a;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 47%,#223857 0%,#101e35 54%,#0b1425 95%);height:clamp(330px,48vw,480px)}
+canvas{display:block;width:100%;height:100%}.stage-title{position:absolute;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.label{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}#stageName{font-weight:650;color:var(--gold);text-align:right}
+#caption{min-height:3em;margin:14px 0 10px;color:#dce7fa;font-size:clamp(15px,2.4vw,17px)}
+#timeline{width:100%;accent-color:var(--gold);margin:8px 0}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.step{border:1px solid #344964;border-radius:10px;padding:10px 8px;min-height:56px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;text-align:left;line-height:1.25}.step[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#25344a}.step:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.step span{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--cyan)}
+@media(max-width:600px){main{padding:18px 12px}.stage{height:350px;border-radius:17px}.stage-title{top:12px;left:12px;right:12px}.label{font-size:10px}.steps{grid-template-columns:repeat(2,1fr)}.btn{flex-grow:1}#clock{flex-basis:100%;text-align:right}#caption{min-height:5.5em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>От углерода к жизни</h1><p>Атомы → аминокислоты → белки → протоклетки → одноклеточные организмы.</p></header>
+<section class="stage">
+<canvas id="scene" role="img" aria-label="Атомы образуют аминокислоту, аминокислоты — полипептид, свёрнутый белок; затем показаны липиды, РНК и условная клетка."></canvas>
+<div class="stage-title"><span class="label" id="phase">Химические элементы</span><span id="stageName" aria-live="polite">Атомы</span></div>
+</section>
+<div id="caption" aria-live="polite"></div>
+<input id="timeline" type="range" min="0" max="36" step=".01" value="0" aria-label="Время анимации">
+<div class="controls"><button type="button" class="btn primary" id="play">Пауза</button><button type="button" class="btn" id="restart">Сначала</button><span id="clock">0:00 / 0:36</span></div>
+<nav class="steps" aria-label="Этапы анимации">
+<button class="step" data-t="1.2" data-i="0" aria-current="step"><span>Этап 1</span>Атомы</button>
+<button class="step" data-t="7.7" data-i="1"><span>Этап 2</span>Аминокислоты</button>
+<button class="step" data-t="16.5" data-i="2"><span>Этап 3</span>Полипептид</button>
+<button class="step" data-t="22.8" data-i="3"><span>Этап 4</span>Белок</button>
+<button class="step" data-t="28.7" data-i="4"><span>Этап 5</span>Протоклетка</button>
+<button class="step" data-t="35" data-i="5"><span>Этап 6</span>Одноклеточный организм</button>
+</nav>
+<p class="note"><strong>Научная оговорка.</strong> Анимация показывает уровни организации вещества и одну из условных реконструкций перехода от неживой химии к клеточной организации. Точный путь появления жизни неизвестен. Белок сам по себе не становится организмом и не способен обеспечить все свойства живой клетки. Реальные химические реакции, структуры белков и размеры изображены схематически. Источники: <a href="https://openstax.org/books/biology/pages/3-chapter-summary" target="_blank" rel="noopener">OpenStax: биологические макромолекулы</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK26876/" target="_blank" rel="noopener">Molecular Biology of the Cell: гипотеза мира РНК</a>.</p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),timeline=document.getElementById("timeline"),play=document.getElementById("play"),restart=document.getElementById("restart"),clock=document.getElementById("clock"),stageName=document.getElementById("stageName"),phase=document.getElementById("phase"),caption=document.getElementById("caption");
+const TOTAL=36,L=6,A={C:"#a4bdce",H:"#e4f3fc",N:"#83a9f3",O:"#f1948b"},aa=["#e6b684","#73cfd4","#bd9cea","#e99cb4","#a6d9a2"],stages=[
+{label:"Атомы",phase:"Химические элементы",text:"Углерод способен образовывать сложные молекулы. Вместе с водородом, кислородом и азотом он входит в состав аминокислот."},
+{label:"Органические молекулы",phase:"Аминокислоты",text:"Из двух атомов углерода, пяти водорода, одного азота и двух кислорода состоит глицин — одна из аминокислот. Существует много других аминокислот."},
+{label:"Цепочка аминокислот",phase:"Полипептид",text:"Аминокислоты могут соединяться пептидными связями. Длинная цепочка называется полипептидом; здесь она условно показана цветными звеньями."},
+{label:"Белок",phase:"Сворачивание цепи",text:"Полипептид может принимать пространственную форму. Один из видов белков — ферменты, которые ускоряют химические реакции."},
+{label:"Протоклетка",phase:"Гипотетический шаг к жизни",text:"Липиды образуют мембрану; внутри могут находиться белки, РНК и другие молекулы. Такая модель не доказывает конкретный механизм зарождения жизни."},
+{label:"Одноклеточный организм",phase:"Организация живой клетки",text:"Простая живая клетка хранит наследственную информацию, поддерживает обмен веществ, растёт и размножается. Для этого нужны согласованно работающие молекулярные системы."}];
+let w=0,h=0,time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=0,shown=-1;
+const clamp=(v)=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},between=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,fract=v=>v-Math.floor(v),hash=i=>fract(Math.sin(i*78.233+9.171)*43758.5453);
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(time)}new ResizeObserver(resize).observe(scene);
+function rgba(hex,a){return "rgba("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(",")+","+clamp(a)+")"}
+function glow(x,y,r,c,a){if(a<=.001||r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function text(str,x,y,o={}){if(!str)return;ctx.save();ctx.globalAlpha=clamp(o.a??1);ctx.font=(o.bold?"650 ":"500 ")+(o.size||14)+"px system-ui, sans-serif";ctx.textAlign=o.align||"center";ctx.textBaseline="middle";ctx.fillStyle=o.color||"#edf4ff";ctx.fillText(str,x,y);ctx.restore()}
+function ball(x,y,r,c,a,label=""){if(a<=.001||r<.2)return;glow(x,y,r*1.6,c,a*.10);ctx.save();ctx.globalAlpha=clamp(a);const g=ctx.createRadialGradient(x-r*.32,y-r*.35,r*.08,x,y,r);g.addColorStop(0,"#ffffff");g.addColorStop(.24,c);g.addColorStop(1,rgba(c,.58));ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=rgba(c,.88);ctx.lineWidth=1;ctx.stroke();ctx.restore();if(label&&r>7)text(label,x,y,{color:"#152238",size:Math.min(18,r*1.05),bold:true,a})}
+function line(a,b,c,alpha,width=2){ctx.save();ctx.strokeStyle=rgba(c,alpha);ctx.lineWidth=width;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+function backdrop(t){ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle="rgba(136,169,202,.08)";ctx.lineWidth=1;const s=32;for(let x=w*.5%s;x<w;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=h*.5%s;y<h;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();for(let i=0;i<38;i++)glow(hash(i+1)*w,hash(i+501)*h,5+hash(i+101)*6,"#aecff2",.06+.03*Math.sin(t+i))}
+function stageFor(t){return Math.min(5,Math.floor(t/L))}
+function updateLabels(){const st=stageFor(time);if(st!==shown){shown=st;stageName.textContent=stages[st].label;phase.textContent=stages[st].phase;caption.textContent=stages[st].text;document.querySelectorAll(".step").forEach(b=>{if(+b.dataset.i===st)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}timeline.value=time.toFixed(2);clock.textContent="0:"+String(Math.floor(time)).padStart(2,"0")+" / 0:36";play.textContent=playing?"Пауза":time>=TOTAL?"Повторить":"Продолжить"}
+// Glycine: NH2–CH2–COOH. The neutral structural formula is illustrated.
+const gly=[["N",-.26,0],["C",-.02,0],["C",.22,0],["O",.35,-.18],["O",.41,.10],["H",-.40,-.13],["H",-.40,.13],["H",-.02,-.20],["H",-.02,.20],["H",.51,.23]];
+const bonds=[[0,1],[1,2],[2,3,true],[2,4],[0,5],[0,6],[1,7],[1,8],[4,9]];
+function glycine(cx,cy,scale,assemble,a,labels=true){
+ const pts=gly.map(([k,x,y],i)=>{const xx=cx+x*scale,yy=cy+y*scale,sx=cx+(hash(i+11)-.5)*scale*1.25,sy=cy+(hash(i+230)-.5)*scale*.78;return{kind:k,x:lerp(sx,xx,assemble),y:lerp(sy,yy,assemble)}});
+ for(const [i,j,double] of bonds){const p=pts[i],q=pts[j],b=assemble*a;line(p,q,"#e8eefc",b,3);if(double){const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;line({x:p.x-dy/d*5,y:p.y+dx/d*5},{x:q.x-dy/d*5,y:q.y+dx/d*5},"#e8eefc",b,2.5)}}
+ for(const p of pts){let r=scale*(p.kind==="H"?.038:.056);ball(p.x,p.y,r,A[p.kind],a,labels?p.kind:"")}
+}
+const NUM=28;
+function chainPoints(cx,cy,width,fold,t){
+ const length=width*.82,maxR=Math.min(width*.26,h*.22);
+ return Array.from({length:NUM},(_,i)=>{const f=i/(NUM-1),x0=cx+(f-.5)*length,y0=cy+Math.sin(f*Math.PI*5)*Math.min(10,h*.04);
+ const ang=f*Math.PI*4.3+.6,rr=maxR*(.13+.83*f),x1=cx+Math.cos(ang)*rr*1.10,y1=cy+Math.sin(ang)*rr*.84;
+ return{x:lerp(x0,x1,fold),y:lerp(y0,y1,fold)}})
+}
+function chain(cx,cy,width,fold,link,a,t,sc=1){const pts=chainPoints(cx,cy,width,fold,t),r=Math.max(2.4,Math.min(10,width*.013))*sc;for(let i=1;i<pts.length;i++)line(pts[i-1],pts[i],"#d8dcf1",a*link*.75,Math.max(1.2,r*.43));for(let i=0;i<pts.length;i++)ball(pts[i].x,pts[i].y,r,aa[i%aa.length],a);}
+function ribbon(cx,cy,length,amp,t,a,c="#8be2f1",double=false){
+ ctx.save();ctx.strokeStyle=rgba(c,a);ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();for(let i=0;i<100;i++){const f=i/99,x=cx+length*(f-.5),y=cy+amp*(Math.sin(f*Math.PI*5+t*.22)+.38*Math.sin(f*Math.PI*11));i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();if(double){ctx.strokeStyle=rgba("#a7c7f5",a*.9);ctx.beginPath();for(let i=0;i<100;i++){const f=i/99,x=cx+length*(f-.5),y=cy-amp*Math.sin(f*Math.PI*5+t*.22);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();for(let i=0;i<17;i++){const f=i/16,x=cx+length*(f-.5),s=amp*Math.sin(f*Math.PI*5+t*.22);line({x,y:cy+s},{x,y:cy-s},"#d1e6fa",a*.45,1.3)}}ctx.restore()
+}
+function membrane(cx,cy,R,assemble,a,t){
+ const count=54,head=Math.max(2.3,R*.035),depth=Math.max(7,R*.105);
+ for(let i=0;i<count;i++){const angle=i/count*Math.PI*2,rx=cx+Math.cos(angle)*R,ry=cy+Math.sin(angle)*R,sx=cx+Math.cos(angle+.8+hash(i)*1.5)*(R*1.30+hash(i+90)*R*.15),sy=cy+Math.sin(angle+.8+hash(i)*1.5)*(R*1.30+hash(i+90)*R*.15),x=lerp(sx,rx,assemble),y=lerp(sy,ry,assemble),ux=Math.cos(angle),uy=Math.sin(angle);line({x,y},{x:x-ux*depth,y:y-uy*depth},"#e1ba95",a*.72,1.3);ball(x,y,head,"#75c9bc",a);
+ if(assemble>.2){const xa=x-ux*depth*2,ya=y-uy*depth*2;line({x:xa,y:ya},{x:xa+ux*depth,y:ya+uy*depth},"#e1ba95",a*assemble*.72,1.3);ball(xa,ya,head,"#75c9bc",a*assemble)}}
+ if(assemble>.1){ctx.save();ctx.fillStyle=rgba("#78b8b2",a*assemble*.07);ctx.beginPath();ctx.arc(cx,cy,R-depth*2,0,Math.PI*2);ctx.fill();ctx.restore()}
+}
+function cell(cx,cy,rx,ry,a,t,details=true){
+ if(a<.001)return;ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.fillStyle=rgba("#77aeb3",a*.17);ctx.fill();ctx.strokeStyle=rgba("#82d3bf",a*.92);ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy,rx-5,ry-5,0,0,Math.PI*2);ctx.strokeStyle=rgba("#7bbcaf",a*.55);ctx.lineWidth=1;ctx.stroke();ctx.restore();
+ ribbon(cx,cy-ry*.04,rx*1.0,ry*.12,t,a,"#84dafa",true);
+ for(let j=0;j<12;j++){const f=hash(j+851),ang=hash(j+50)*Math.PI*2,x=cx+Math.cos(ang)*rx*.78*f,y=cy+Math.sin(ang)*ry*.75*f;ball(x,y,Math.max(2,rx*.04),aa[j%aa.length],a)}
+ if(details&&rx>58){text("ДНК / РНК",cx,cy-ry*.34,{a,color:"#a6eaff",size:12});text("Белки",cx,cy+ry*.39,{a,color:"#f5d0ac",size:12})}
+}
+function draw(t){if(!w||!h)return;backdrop(t);const st=stageFor(t),u=t-st*L,sm=w<540,cx=w*.5,cy=h*.50,unit=Math.min(w,h),scale=Math.min(w*.74,h*.79);
+ if(st===0){
+ const f=between(u,2.2,5.6);glycine(cx,cy,scale,f,1,true);
+ text("Углерод C   ·   Водород H   ·   Азот N   ·   Кислород O",cx,h*.89,{size:sm?10:15,color:"#dbeafd",bold:true});
+ }else if(st===1){
+ const f=between(u,2.2,4.6);glycine(cx,cy,scale*(1-.38*f),1,1-f,true);
+ text("Глицин · C₂H₅NO₂",cx,h*.80,{a:1-f,size:sm?15:19,color:"#eac58b",bold:true});
+ const positions=[-.34,-.17,0,.17,.34];const names=["Глицин","Аланин","Серин","Валин","Лейцин"];
+ for(let i=0;i<positions.length;i++){const x=cx+positions[i]*w,y=cy+Math.sin(i*1.3)*h*.04;ball(x,y,sm?17:24,aa[i],f,["G","A","S","V","L"][i]);text(names[i],x,y+(sm?29:38),{a:f,size:sm?10:14,color:aa[i]})}
+ text("Разные аминокислоты",cx,h*.87,{a:f,size:sm?14:18,color:"#eac58b",bold:true});
+ }else if(st===2){
+ const f=between(u,.7,4.7),pts=chainPoints(cx,cy,w*.91,0,u),r=Math.max(4,Math.min(10,w*.0106));
+ const p=pts.map((v,i)=>({x:lerp(cx+(hash(i+701)-.5)*w*.78,v.x,f),y:lerp(cy+(hash(i+311)-.5)*h*.50,v.y,f)}));
+ for(let i=1;i<p.length;i++)line(p[i-1],p[i],"#e1e9fa",f*.8,Math.max(1.8,r*.45));
+ for(let i=0;i<p.length;i++)ball(p[i].x,p[i].y,r,aa[i%aa.length],1);
+ text("Аминокислоты + пептидные связи",cx,h*.87,{a:Math.max(.4,f),size:sm?13:18,color:"#eac58b",bold:true});
+ }else if(st===3){
+ const f=between(u,.35,4.8);chain(cx,cy,w*.91,f,1,1,u);
+ text(f>.6?"Свёрнутый белок":"Полипептидная цепь сворачивается",cx,h*.88,{size:sm?14:18,color:"#eac58b",bold:true});
+ }else if(st===4){
+ const f=between(u,.7,4.6),R=unit*.29;chain(lerp(cx,cx-R*.20,f),lerp(cy,cy+R*.18,f),lerp(w*.91,R*.94,f),1,1,1,u,.83);
+ ribbon(cx+R*.05,cy-R*.25,R*.96,R*.13,u,f);
+ membrane(cx,cy,R,f,f,u);text("Мембрана",cx,cy-R-16,{a:f,color:"#a1e6d5",size:sm?12:15,bold:true});
+ text("РНК и белки внутри",cx,cy+R+23,{a:f,color:"#d4e5f6",size:sm?13:16});
+ }else{
+ const f=between(u,2.5,5.1),appear=between(u,0,1.1),rx=unit*.24,ry=unit*.18;
+ if(f<.98)cell(cx,cy,rx*(1+.26*f),ry*(1-.13*f),1-f,u,true);
+ const separation=lerp(0,unit*.27,f);
+ cell(cx-separation,cy,rx*.80,ry*.84,f,u,true);cell(cx+separation,cy,rx*.80,ry*.84,f,u+.9,true);
+ const lineAlpha=1-f;
+ text("Наследственность · обмен веществ",cx,h*.17,{a:lineAlpha*appear,color:"#a6eaff",size:sm?12:16,bold:true});
+ text(f>.55?"Деление клетки → две дочерние клетки":"Мембрана, генетическая информация, белки",cx,h*.87,{a:1,size:sm?12:16,color:"#eac58b",bold:true});
+ }
+}
+function frame(ts){const dt=Math.min(.075,(ts-(last||ts))/1000);last=ts;if(playing){time=Math.min(TOTAL,time+dt);if(time===TOTAL)playing=false}draw(time);updateLabels();requestAnimationFrame(frame)}
+play.addEventListener("click",()=>{if(time>=TOTAL)time=0;playing=!playing;updateLabels()});restart.addEventListener("click",()=>{time=0;playing=true;updateLabels();draw(time)});timeline.addEventListener("input",()=>{time=Number(timeline.value);playing=false;updateLabels();draw(time)});document.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{time=Number(b.dataset.t);playing=false;updateLabels();draw(time)}));resize();updateLabels();requestAnimationFrame(frame)
+})();
+</script>
+</body></html>

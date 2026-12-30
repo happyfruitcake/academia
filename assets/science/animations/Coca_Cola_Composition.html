@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Из чего состоит Coca-Cola</title>
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--bg:#0b1528;--panel:#12223a;--ink:#eef4ff;--muted:#a9bad3;--line:#354762;--gold:#eac18b;--cyan:#83d9ec}
+body{margin:0;background:radial-gradient(ellipse at 50% 4%,#233653 0%,var(--bg) 67%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 34px}
+header{margin-bottom:20px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.04em;margin:0 0 6px;line-height:1.13}p{margin:0;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 47%,#223857 0%,#101e35 54%,#0b1425 95%);height:clamp(400px,52vw,510px)}
+canvas{display:block;width:100%;height:100%}.stage-title{position:absolute;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.label{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}#stageName{font-weight:650;color:var(--gold);text-align:right}
+#caption{min-height:3em;margin:14px 0 10px;color:#dce7fa;font-size:clamp(15px,2.4vw,17px)}
+#timeline{width:100%;accent-color:var(--gold);margin:8px 0}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:1px solid #536a88;border-radius:10px;padding:10px 13px;background:#1a2e49;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#a9dce6;color:#102637;border-color:#a9dce6;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}#clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.step{border:1px solid #344964;border-radius:10px;padding:10px 8px;min-height:54px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:550;cursor:pointer;text-align:left;line-height:1.25}.step[aria-current="step"]{border-color:var(--gold);color:var(--gold);background:#25344a}.step:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.step span{display:block;font-size:11px;color:inherit;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--cyan)}
+@media(max-width:600px){main{padding:18px 12px}.stage{height:490px;border-radius:17px}.stage-title{top:12px;left:12px;right:12px}.label{font-size:10px}.steps{grid-template-columns:repeat(2,1fr)}.btn{flex-grow:1}#clock{flex-basis:100%;text-align:right}#caption{min-height:5.5em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Из чего состоит Coca-Cola</h1><p>Молекулы разных веществ растворяются и смешиваются, образуя газированный напиток.</p></header>
+<section class="stage">
+<canvas id="scene" role="img" aria-label="Структурные формулы воды, сахарозы, фосфорной кислоты, кофеина и углекислого газа, а также условные символы смесей, постепенно смешиваются в стакане колы."></canvas>
+<div class="stage-title"><span class="label" id="phase">Ингредиенты напитка</span><span id="stageName" aria-live="polite">Вода</span></div>
+</section>
+<div id="caption" aria-live="polite"></div>
+<input id="timeline" type="range" min="0" max="40" step=".01" value="0" aria-label="Время анимации">
+<div class="controls"><button type="button" class="btn primary" id="play">Пауза</button><button type="button" class="btn" id="restart">Сначала</button><span id="clock">0:00 / 0:40</span></div>
+<nav class="steps" aria-label="Ингредиенты">
+<button class="step" data-t="1.4" data-i="0" aria-current="step"><span>H₂O</span>Вода</button>
+<button class="step" data-t="6.4" data-i="1"><span>C₁₂H₂₂O₁₁</span>Сахароза</button>
+<button class="step" data-t="11.4" data-i="2"><span>H₃PO₄</span>Фосфорная кислота</button>
+<button class="step" data-t="16.4" data-i="3"><span>E150d</span>Краситель</button>
+<button class="step" data-t="21.4" data-i="4"><span>C₈H₁₀N₄O₂</span>Кофеин</button>
+<button class="step" data-t="26.4" data-i="5"><span>Смесь веществ</span>Ароматизаторы</button>
+<button class="step" data-t="31.4" data-i="6"><span>CO₂</span>Углекислый газ</button>
+<button class="step" data-t="39" data-i="7"><span>Раствор и газ</span>Coca-Cola</button>
+</nav>
+<p class="note"><strong>Как читать модель.</strong> Coca-Cola — смесь веществ, а не одна молекула с общей химической формулой. Показан состав Coca-Cola Original Taste с сахаром по британской этикетке. В разных странах сахар могут заменять или дополнять глюкозно-фруктозным сиропом. Порядок смешивания, доли ингредиентов, размеры структур и скорость анимации условны. Схема сахарозы показывает связность атомов без стереохимических обозначений; краситель E150d и ароматизаторы не имеют единственной формулы. Фосфорная кислота и CO₂ в растворе участвуют в кислотно-основных равновесиях. Это не технологический рецепт. Источники: <a href="https://www.coca-cola.com/gb/en/brands/coca-cola-original-taste" target="_blank" rel="noopener">Coca-Cola: состав Original Taste</a> · PubChem: <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5988" target="_blank" rel="noopener">сахароза</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2519" target="_blank" rel="noopener">кофеин</a>, <a href="https://pubchem.ncbi.nlm.nih.gov/compound/1004" target="_blank" rel="noopener">фосфорная кислота</a>.</p>
+</main>
+<script>
+(()=>{"use strict";
+const scene=document.getElementById("scene"),ctx=scene.getContext("2d"),timeline=document.getElementById("timeline"),play=document.getElementById("play"),restart=document.getElementById("restart"),clock=document.getElementById("clock"),stageName=document.getElementById("stageName"),phase=document.getElementById("phase"),caption=document.getElementById("caption");
+const TOTAL=40,L=5,stages=[
+{label:"Вода",formula:"H₂O",color:"#8edcff",text:"Вода — основа напитка и растворитель для остальных компонентов. В молекуле воды два атома водорода соединены с одним атомом кислорода."},
+{label:"Сахароза",formula:"C₁₂H₂₂O₁₁",color:"#e9c79e",text:"Обычный сахар — сахароза. Вода растворяет её молекулы; сахар придаёт напитку сладкий вкус. В британской Original Taste 10,6 г сахаров на 100 мл."},
+{label:"Фосфорная кислота",formula:"H₃PO₄",color:"#d4b8f5",text:"Фосфорная кислота (E338) придаёт напитку кислый вкус и влияет на его кислотность."},
+{label:"Карамельный краситель",formula:"E150d",color:"#e3a766",text:"Карамельный краситель — сложная смесь веществ, придающая напитку тёмно-коричневый цвет. Единой структурной формулы для него не существует."},
+{label:"Кофеин",formula:"C₈H₁₀N₄O₂",color:"#a7c7f5",text:"Кофеин — органическое соединение с двумя связанными кольцами. Он вносит вклад в характерный горьковатый вкус напитка."},
+{label:"Натуральные ароматизаторы",formula:"Смесь веществ",color:"#a6dbaf",text:"Аромат создают различные вещества. Точный состав ароматической смеси не указан на этикетке; единой структурной формулы у неё нет."},
+{label:"Углекислый газ",formula:"CO₂",color:"#b9e8ef",text:"Углекислый газ растворяется в воде под давлением. После открытия ёмкости часть CO₂ выделяется в виде пузырьков."},
+{label:"Coca-Cola",formula:"Смесь веществ",color:"#f1c697",text:"Получается газированный водный раствор. Молекулы разных веществ сосуществуют и взаимодействуют в смеси: Coca-Cola не является новым химическим соединением."}];
+let w=0,h=0,time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=0,shown=-1;
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},between=(t,a,b)=>smooth((t-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,fract=v=>v-Math.floor(v),hash=i=>fract(Math.sin(i*78.233+9.171)*43758.5453);
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;scene.width=Math.round(w*d);scene.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(time)}new ResizeObserver(resize).observe(scene);
+function rgba(hex,a){return "rgba("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(",")+","+clamp(a)+")"}
+function text(str,x,y,o={}){if(!str)return;ctx.save();ctx.globalAlpha=clamp(o.a??1);ctx.font=(o.bold?"650 ":"500 ")+(o.size||14)+"px system-ui, sans-serif";ctx.textAlign=o.align||"center";ctx.textBaseline="middle";ctx.fillStyle=o.color||"#edf4ff";ctx.fillText(str,x,y);ctx.restore()}
+function path(pts,stroke,width=2,fill=null){ctx.beginPath();for(let i=0;i<pts.length;i++)i?ctx.lineTo(pts[i][0],pts[i][1]):ctx.moveTo(pts[i][0],pts[i][1]);if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke()}}
+function bond(a,b,double=false){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,ox=-dy/d*3.3,oy=dx/d*3.3;if(double){path([[a[0]+ox,a[1]+oy],[b[0]+ox,b[1]+oy]],"#e4edf8",3);path([[a[0]-ox,a[1]-oy],[b[0]-ox,b[1]-oy]],"#e4edf8",3)}else path([a,b],"#e4edf8",3)}
+function atomLabel(str,x,y,c="#edf4ff",size=21){ctx.save();ctx.font="650 "+size+"px system-ui, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=5;ctx.lineJoin="round";ctx.strokeStyle="#14243a";ctx.strokeText(str,x,y);ctx.fillStyle=c;ctx.fillText(str,x,y);ctx.restore()}
+const OC="#f1948b",NC="#9ec1ff",HC="#edf4ff",PC="#ebc28b";
+function formula(k,x,y,width,a=1){
+ if(a<=.001||width<2)return;const sz=width/360;ctx.save();ctx.globalAlpha=clamp(a);ctx.translate(x-180*sz,y-110*sz);ctx.scale(sz,sz);
+ if(k===0){const O=[180,76],H1=[108,135],H2=[252,135];bond(O,H1);bond(O,H2);atomLabel("O",...O,OC,30);atomLabel("H",...H1,HC,27);atomLabel("H",...H2,HC,27)}
+ else if(k===6){const O1=[90,110],C=[180,110],O2=[270,110];bond(O1,C,true);bond(C,O2,true);atomLabel("O",...O1,OC,30);atomLabel("C",...C,HC,30);atomLabel("O",...O2,OC,30)}
+ else if(k===2){const P=[180,113],O=[180,40],A=[99,113],B=[261,113],D=[180,181];bond(P,O,true);bond(P,A);bond(P,B);bond(P,D);atomLabel("P",...P,PC,27);atomLabel("O",...O,OC,24);atomLabel("HO",...A,OC,23);atomLabel("OH",...B,OC,23);atomLabel("OH",...D,OC,23)}
+ else if(k===1){
+ // Sucrose graph: glucopyranose and fructofuranose rings joined by an acetal oxygen.
+ const p=[[57,67],[94,43],[127,68],[127,113],[94,136],[57,113]],q=[[229,75],[255,43],[292,60],[296,108],[254,132]];
+ for(let i=0;i<p.length;i++)bond(p[i],p[(i+1)%p.length]);for(let i=0;i<q.length;i++)bond(q[i],q[(i+1)%q.length]);const bridge=[178,103];bond(p[2],bridge);bond(bridge,q[0]);atomLabel("O",...p[1],OC,19);atomLabel("O",...q[1],OC,19);atomLabel("O",...bridge,OC,19);
+ const groups=[[p[0],[28,34],"HOCH₂"],[p[3],[125,159],"OH"],[p[4],[83,183],"OH"],[p[5],[21,137],"HO"],[q[0],[211,22],"CH₂OH"],[q[2],[321,23],"CH₂OH"],[q[3],[334,133],"OH"],[q[4],[248,181],"OH"]];
+ for(const [v,z,label] of groups){bond(v,z);atomLabel(label,...z,OC,16)}
+ }else if(k===4){
+ // Caffeine graph from verified PubChem SMILES CN1C=NC2=C1C(=O)N(C(=O)N2C)C.
+ const A=[226,128],B=[266,76],C=[225,36],D=[175,55],E=[175,115],F=[125,145],G=[75,115],H=[75,55],I=[125,25];
+ bond(A,B);bond(B,C,true);bond(C,D);bond(D,E,true);bond(E,A);bond(E,F);bond(F,G);bond(G,H);bond(H,I);bond(I,D);
+ const o1=[125,194],o2=[26,30],m1=[272,169],m2=[25,149],m3=[116,3];bond(F,o1,true);bond(H,o2,true);bond(A,m1);bond(G,m2);bond(I,m3);for(const n of [A,C,G,I])atomLabel("N",...n,NC,21);for(const o of [o1,o2])atomLabel("O",...o,OC,21);for(const m of [m1,m2,m3])atomLabel("CH₃",...m,HC,17)
+ }else{
+ const col=k===3?"#c78d59":"#9ccfa7";for(let i=0;i<14;i++){const X=65+hash(i+41)*230,Y=46+hash(i+271)*133,R=9+hash(i+76)*13;ctx.beginPath();ctx.arc(X,Y,R,0,Math.PI*2);ctx.fillStyle=rgba(col,.22+hash(i+92)*.50);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke()}
+ atomLabel(k===3?"Смесь E150d":"Смесь веществ",180,110,col,22);
+ }
+ ctx.restore()
+}
+function stageFor(t){return Math.min(7,Math.floor(t/L))}
+function updateLabels(){const st=stageFor(time);if(st!==shown){shown=st;stageName.textContent=stages[st].label;phase.textContent=st===7?"Готовый напиток":"Ингредиенты напитка";caption.textContent=stages[st].text;document.querySelectorAll(".step").forEach(b=>{if(+b.dataset.i===st)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}timeline.value=time.toFixed(2);clock.textContent="0:"+String(Math.floor(time)).padStart(2,"0")+" / 0:40";play.textContent=playing?"Пауза":time>=TOTAL?"Повторить":"Продолжить"}
+function backdrop(){ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle="rgba(136,169,202,.08)";ctx.lineWidth=1;const s=32;for(let x=w*.5%s;x<w;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=h*.5%s;y<h;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore()}
+function glassPath(cx,top,gw,gh){ctx.beginPath();ctx.moveTo(cx-gw*.50,top);ctx.lineTo(cx-gw*.36,top+gh);ctx.quadraticCurveTo(cx,top+gh+9,cx+gw*.36,top+gh);ctx.lineTo(cx+gw*.50,top);ctx.closePath()}
+function draw(t){if(!w||!h)return;backdrop();const st=stageFor(t),u=t-st*L,sm=w<580,fcx=sm?w*.5:w*.27,fcy=sm?h*.275:h*.45,fw=sm?Math.min(w*.75,235):Math.min(w*.44,350),gcx=sm?w*.5:w*.74,gtop=sm?h*.55:h*.19,gh=sm?h*.36:h*.68,gw=sm?Math.min(w*.60,215):Math.min(w*.31,270),water=between(t,.9,4.4),color=between(t,15.9,19.5),gas=between(t,30.9,34.4),level=.83*water,liquidY=gtop+gh*(1-level);
+ // Transparent vessel, gradual filling, colour and dissolved symbols.
+ ctx.save();glassPath(gcx,gtop,gw,gh);ctx.clip();
+ const g=ctx.createLinearGradient(0,liquidY,0,gtop+gh);g.addColorStop(0,"rgba("+[Math.round(lerp(89,99,color)),Math.round(lerp(177,43,color)),Math.round(lerp(210,19,color)),lerp(.42,.91,color)].join(",")+")");g.addColorStop(1,"rgba("+[Math.round(lerp(39,44,color)),Math.round(lerp(105,19,color)),Math.round(lerp(151,13,color)),lerp(.46,.97,color)].join(",")+")");ctx.fillStyle=g;ctx.fillRect(gcx-gw,liquidY,gw*2,gh);
+ if(level>.005){ctx.strokeStyle=rgba("#d7eef8",.40);ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(gcx,liquidY,gw*(.36+.14*level),4,0,0,Math.PI*2);ctx.stroke()}
+ // Show only a few representative structural formulas, not ingredient ratios.
+ for(let k=0;k<7;k++){const a=between(t,k*L+2.6,k*L+4.5);if(a<=.001)continue;const count=k===0?4:k===6?3:2;
+ for(let j=0;j<count;j++){const xx=gcx+(hash(k*17+j+19)-.5)*gw*.58+Math.sin(t*.8+j*4+k)*gw*.035,yy=liquidY+(t>=4.4?gh*level:level*gh)*(.12+.73*hash(k*27+j+150));formula(k,xx,yy,gw*(k===1||k===4?.31:.28),a*.82)}}
+ if(gas>.001){for(let j=0;j<20;j++){const z=fract(t*(.18+hash(j+44)*.12)+hash(j+4)),xx=gcx+(hash(j+240)-.5)*gw*.73,yy=gtop+gh-z*gh*level,rr=1.7+hash(j+131)*2.8;ctx.beginPath();ctx.arc(xx,yy,rr,0,Math.PI*2);ctx.strokeStyle=rgba("#f0e2b9",gas*.66);ctx.lineWidth=1;ctx.stroke()}}
+ ctx.restore();
+ glassPath(gcx,gtop,gw,gh);ctx.strokeStyle="#b8d5e5";ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.ellipse(gcx,gtop,gw*.5,7,0,0,Math.PI*2);ctx.strokeStyle="#b8d5e5";ctx.lineWidth=2;ctx.stroke();
+ path([[gcx-gw*.40,gtop+14],[gcx-gw*.29,gtop+gh-10]],"rgba(255,255,255,.19)",2);
+ // Ingredient structural formula is displayed large, then a smaller copy joins the drink.
+ if(st<7){const s=stages[st],fly=between(u,1.8,4.1),a=1-between(u,3.8,4.8);
+ const formulaY=fcy-(sm?0:8);text(s.label,fcx,fcy-fw*.32-12,{color:s.color,bold:true,size:sm?16:21});
+ formula(st,fcx,formulaY,fw,1-.67*fly);text(s.formula,fcx,fcy+fw*.32+7,{color:s.color,bold:true,size:sm?16:19});
+ if(st===1)text("Связность атомов, без стереохимических обозначений",fcx,fcy+fw*.32+25,{color:"#b9c9dc",size:sm?9:11});
+ if(st===3||st===5)text("Нет единой структурной формулы",fcx,fcy+fw*.32+24,{color:"#b9c9dc",size:sm?10:12});
+ const targetY=gtop+gh*.45;formula(st,lerp(fcx,gcx,fly),lerp(formulaY,targetY,fly),lerp(fw*.62,gw*.26,fly),between(u,1.5,2.0)*a);
+ if(!sm){text("→",w*.515,h*.52,{a:.78,color:"#eac58b",size:33,bold:true});}
+ }else{
+ text("Coca-Cola",fcx,fcy-35,{size:sm?24:32,color:"#edbf8b",bold:true});text("Раствор разных веществ",fcx,fcy+2,{size:sm?14:19,color:"#dcebf7",bold:true});text("Не новое химическое соединение",fcx,fcy+29,{size:sm?12:15,color:"#b9c9dc"});
+ }
+ if(!sm)text(st===7?"Готовый газированный напиток":"Смесь в стакане",gcx,gtop+gh+24,{color:"#d5e5f4",size:15,bold:true});
+}
+function frame(ts){const dt=Math.min(.075,(ts-(last||ts))/1000);last=ts;if(playing){time=Math.min(TOTAL,time+dt);if(time===TOTAL)playing=false}draw(time);updateLabels();requestAnimationFrame(frame)}
+play.addEventListener("click",()=>{if(time>=TOTAL)time=0;playing=!playing;updateLabels()});restart.addEventListener("click",()=>{time=0;playing=true;updateLabels();draw(time)});timeline.addEventListener("input",()=>{time=Number(timeline.value);playing=false;updateLabels();draw(time)});document.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{time=Number(b.dataset.t);playing=false;updateLabels();draw(time)}));resize();updateLabels();requestAnimationFrame(frame)
+})();
+</script>
+</body></html>
